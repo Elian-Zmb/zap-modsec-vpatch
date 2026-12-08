@@ -8,6 +8,7 @@ restaura el archivo de reglas previo al finalizar.
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,11 @@ from .waf_adapter import (
 
 REQUEST_TIMEOUT = 15
 DEFAULT_BENIGN_VALUES: tuple[str, ...] = ("1", "test", "usuario")
+
+# ModSecurity escribe la transacción en el audit log de forma asíncrona tras
+# responder. Una lectura inmediata puede no ver aún la regla disparada.
+AUDIT_LOG_READ_ATTEMPTS = 3
+AUDIT_LOG_RETRY_SECONDS = 0.2
 
 # ZAP puede reportar sondas mínimas (por ejemplo "'") que libinjection no
 # clasifica como SQLi. Se complementan con cargas canónicas del mismo CWE.
@@ -324,10 +330,18 @@ def validate_rules(
 
             for probe in build_attack_probes(finding):
                 _send_attack(session, proxy_base_url, finding, probe)
-            attack_transactions, _ = read_audit_log_since(new_offset)
-            attack_detected = rule.rule_id in extract_triggered_rule_ids(
-                attack_transactions
-            )
+
+            attack_transactions: list[dict] = []
+            attack_detected = False
+            for attempt in range(AUDIT_LOG_READ_ATTEMPTS):
+                if attempt:
+                    time.sleep(AUDIT_LOG_RETRY_SECONDS)
+                attack_transactions, _ = read_audit_log_since(new_offset)
+                if rule.rule_id in extract_triggered_rule_ids(
+                    attack_transactions
+                ):
+                    attack_detected = True
+                    break
 
             approved = attack_detected and false_positives == 0
 

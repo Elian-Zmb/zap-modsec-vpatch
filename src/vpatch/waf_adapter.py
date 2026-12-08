@@ -18,7 +18,7 @@ NGINX_TIMEOUT = 30
 # ``nginx -s reload`` es asíncrono: el master reemplaza workers gradualmente.
 # Las peticiones inmediatas pueden seguir siendo atendidas por workers viejos
 # que aún no cargaron vpatch_rules.conf.
-NGINX_RELOAD_SETTLE_SECONDS = 0.5
+NGINX_RELOAD_SETTLE_SECONDS = 1.0
 
 
 def get_audit_log_offset(

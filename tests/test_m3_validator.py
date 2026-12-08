@@ -108,6 +108,8 @@ def _patch_common(monkeypatch, tmp_path: Path, fake_session):
     monkeypatch.setattr(m3, "_login_dvwa", lambda *args, **kwargs: None)
     monkeypatch.setattr(m3, "reload_nginx", lambda: (True, "OK"))
     monkeypatch.setattr(m3.requests, "Session", lambda: fake_session)
+    # Los reintentos de lectura del audit log no deben dormir en tests.
+    monkeypatch.setattr(m3.time, "sleep", lambda _seconds: None)
     return rules_path
 
 
@@ -234,6 +236,8 @@ def test_validate_rules_rejects_when_attack_is_not_detected(
         [
             ([], 10),
             ([], 20),
+            ([], 30),
+            ([], 40),
         ],
     )
 
@@ -249,6 +253,35 @@ def test_validate_rules_rejects_when_attack_is_not_detected(
     assert result.attack_detected is False
     assert result.false_positives == 0
     assert "no dispar" in result.detail.lower()
+
+
+def test_validate_rules_retries_audit_log_read_until_rule_appears(
+    monkeypatch, tmp_path: Path, benign_dataset: Path
+) -> None:
+    rules = generate_rules([SQLI], mode=RuleMode.DETECTION)
+    rule_id = rules[0].rule_id
+    session = _FakeSession()
+    _patch_common(monkeypatch, tmp_path, session)
+    _queue_reads(
+        monkeypatch,
+        [
+            ([], 10),
+            ([], 20),
+            ([_transaction([rule_id])], 30),
+        ],
+    )
+
+    results = m3.validate_rules(
+        [SQLI],
+        rules,
+        benign_dataset,
+        proxy_base_url="http://127.0.0.1:8080",
+    )
+
+    result = results[0]
+    assert result.status is ValidationStatus.APPROVED
+    assert result.attack_detected is True
+    assert result.false_positives == 0
 
 
 def test_validate_rules_renders_detection_mode_even_for_blocking_input(
