@@ -1,0 +1,81 @@
+{
+  "@version": "2.14.0",
+  "@generated": "2026-12-08T00:00:00",
+  "site": [
+    {
+      "@name": "http://192.168.56.103",
+      "@host": "192.168.56.103",
+      "@port": "80",
+      "@ssl": "false",
+      "alerts": [
+        {
+          "pluginid": "40018",
+          "alert": "SQL Injection",
+          "riskdesc": "High (High)",
+          "cweid": "89",
+          "instances": [
+            {
+              "uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=%27&Submit=Submit",
+              "method": "GET",
+              "param": "id",
+              "attack": "",
+              "evidence": "You have an error in your SQL syntax; check the manual"
+            },
+            {
+              "uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=1",
+              "method": "GET",
+              "param": "",
+              "attack": "instancia sin parametro (debe descartarse)",
+              "evidence": "ignored"
+            }
+          ]
+        },
+        {
+          "pluginid": 40019,
+          "alert": "SQL Injection - MySQL",
+          "riskdesc": "High (High)",
+          "cweid": 89,
+          "instances": [
+            {
+              "uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=1%27%20OR%201%3D1--",
+              "method": "get",
+              "param": "id",
+              "attack": "' OR 1=1--",
+              "evidence": ""
+            }
+          ]
+        },
+        {
+          "pluginid": "40012",
+          "alert": "Cross Site Scripting (Reflected)",
+          "riskdesc": "High (High)",
+          "cweid": "79",
+          "instances": [
+            {
+              "uri": "http://192.168.56.103/dvwa/vulnerabilities/xss_r/?name=%3Cscript%3Ealert(1)%3C%2Fscript%3E",
+              "method": "get",
+              "param": "name",
+              "attack": "<script>alert(1)</script>",
+              "evidence": "<script>alert(1)</script>"
+            }
+          ]
+        },
+        {
+          "pluginid": "0",
+          "alert": "Information Disclosure - Suspicious Comments",
+          "riskdesc": "Low (Medium)",
+          "cweid": "200",
+          "instances": [
+            {
+              "uri": "http://192.168.56.103/dvwa/",
+              "method": "GET",
+              "param": "comment",
+              "attack": "",
+              "evidence": "<!-- debug -->"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

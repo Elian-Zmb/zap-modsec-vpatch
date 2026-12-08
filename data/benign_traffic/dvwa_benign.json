@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "description": "Trafico legitimo reproducible para validar reglas vpatch en DVWA (OWASP BWA 1.2).",
+  "requests": [
+    {
+      "path": "/dvwa/vulnerabilities/sqli/",
+      "method": "GET",
+      "param": "id",
+      "values": ["1", "2", "3", "4", "5"],
+      "extra_params": {
+        "Submit": "Submit"
+      }
+    },
+    {
+      "path": "/dvwa/vulnerabilities/xss_r/",
+      "method": "GET",
+      "param": "name",
+      "values": ["Juan", "Maria Perez", "Usuario_123", "Hola mundo"]
+    },
+    {
+      "path": "/dvwa/vulnerabilities/xss_s/",
+      "method": "POST",
+      "cases": [
+        {
+          "txtName": "Juan",
+          "mtxMessage": "Hola a todos",
+          "btnSign": "Sign Guestbook"
+        },
+        {
+          "txtName": "Maria Perez",
+          "mtxMessage": "Mensaje de prueba",
+          "btnSign": "Sign Guestbook"
+        },
+        {
+          "txtName": "Usuario_123",
+          "mtxMessage": "Comentario legitimo",
+          "btnSign": "Sign Guestbook"
+        },
+        {
+          "txtName": "Ana Lopez",
+          "mtxMessage": "Buen dia",
+          "btnSign": "Sign Guestbook"
+        }
+      ]
+    }
+  ]
+}

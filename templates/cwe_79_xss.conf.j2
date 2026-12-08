@@ -1,0 +1,2 @@
+SecRule REQUEST_FILENAME "@streq {{ path }}" "id:{{ rule_id }},phase:2,{{ action }},t:none,msg:'VPATCH CWE-79 XSS en {{ path | replace("\\", "\\\\") | replace("'", "\\'") }} ({{ param | replace("\\", "\\\\") | replace("'", "\\'") }})',tag:'vpatch',tag:'CWE-79',ver:'vpatch/{{ version }}',chain"
+SecRule ARGS:{{ param }} "@detectXSS" "t:none,t:urlDecodeUni,t:htmlEntityDecode,t:jsDecode,t:cssDecode,t:lowercase"

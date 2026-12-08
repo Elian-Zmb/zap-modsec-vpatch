@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OWASPZAPReport version="2.14.0" generated="2026-12-08T00:00:00">
+  <site name="http://192.168.56.103" host="192.168.56.103" port="80" ssl="false">
+    <alerts>
+      <alertitem>
+        <pluginid>40018</pluginid>
+        <alert>SQL Injection</alert>
+        <riskdesc>High (High)</riskdesc>
+        <instances>
+          <instance>
+            <uri>http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=%27&amp;Submit=Submit</uri>
+            <method>GET</method>
+            <param>id</param>
+            <attack></attack>
+            <evidence>You have an error in your SQL syntax; check the manual</evidence>
+          </instance>
+          <instance>
+            <uri>http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=1</uri>
+            <method>GET</method>
+            <param></param>
+            <attack>instancia sin parametro (debe descartarse)</attack>
+            <evidence>ignored</evidence>
+          </instance>
+        </instances>
+        <cweid>89</cweid>
+      </alertitem>
+      <alertitem>
+        <pluginid>40019</pluginid>
+        <alert>SQL Injection - MySQL</alert>
+        <riskdesc>High (High)</riskdesc>
+        <instances>
+          <instance>
+            <uri>http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=1%27%20OR%201%3D1--</uri>
+            <method>get</method>
+            <param>id</param>
+            <attack>' OR 1=1--</attack>
+            <evidence></evidence>
+          </instance>
+        </instances>
+        <cweid>89</cweid>
+      </alertitem>
+      <alertitem>
+        <pluginid>40012</pluginid>
+        <alert>Cross Site Scripting (Reflected)</alert>
+        <riskdesc>High (High)</riskdesc>
+        <instances>
+          <instance>
+            <uri>http://192.168.56.103/dvwa/vulnerabilities/xss_r/?name=%3Cscript%3Ealert(1)%3C%2Fscript%3E</uri>
+            <method>get</method>
+            <param>name</param>
+            <attack>&lt;script&gt;alert(1)&lt;/script&gt;</attack>
+            <evidence>&lt;script&gt;alert(1)&lt;/script&gt;</evidence>
+          </instance>
+        </instances>
+        <cweid>79</cweid>
+      </alertitem>
+      <alertitem>
+        <pluginid>0</pluginid>
+        <alert>Information Disclosure - Suspicious Comments</alert>
+        <riskdesc>Low (Medium)</riskdesc>
+        <instances>
+          <instance>
+            <uri>http://192.168.56.103/dvwa/</uri>
+            <method>GET</method>
+            <param>comment</param>
+            <attack></attack>
+            <evidence>&lt;!-- debug --&gt;</evidence>
+          </instance>
+        </instances>
+        <cweid>200</cweid>
+      </alertitem>
+    </alerts>
+  </site>
+</OWASPZAPReport>

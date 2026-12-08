@@ -1,0 +1,1053 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "mar, 8 dic 2026 08:48:41",
+	"created": "2026-12-08T13:48:41.033389700Z",
+	"insights":[
+		{
+			"level": "Medio",
+			"reason": "Exceeded Low",
+			"site": "",
+			"key": "insight.memory.usage",
+			"description": "Percentage of memory used",
+			"statistic": "91"
+		},
+		{
+			"level": "Bajo",
+			"reason": "Advertencia",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "4"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "87"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "9"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "3"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.ctype.application/javascript",
+			"description": "Percentage of endpoints with content type application/javascript",
+			"statistic": "4"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.ctype.image/png",
+			"description": "Percentage of endpoints with content type image/png",
+			"statistic": "16"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.ctype.image/x-icon",
+			"description": "Percentage of endpoints with content type image/x-icon",
+			"statistic": "8"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "8"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "62"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "91"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "8"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "24"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "http://192.168.56.103",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "1"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://beacons.gcp.gvt2.com",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://beacons.gcp.gvt2.com",
+			"key": "insight.endpoint.ctype.application/javascript",
+			"description": "Percentage of endpoints with content type application/javascript",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://beacons.gcp.gvt2.com",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://beacons.gcp.gvt2.com",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "2"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://beacons.gcp.gvt2.com",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "50"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://clientservices.googleapis.com",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://clientservices.googleapis.com",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://clientservices.googleapis.com",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://clientservices.googleapis.com",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "2"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://clientservices.googleapis.com",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://content-autofill.googleapis.com",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://content-autofill.googleapis.com",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://content-autofill.googleapis.com",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://content-autofill.googleapis.com",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "5"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://content-autofill.googleapis.com",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://passwordsleakcheck-pa.googleapis.com",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://passwordsleakcheck-pa.googleapis.com",
+			"key": "insight.endpoint.ctype.application/x-protobuf",
+			"description": "Percentage of endpoints with content type application/x-protobuf",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://passwordsleakcheck-pa.googleapis.com",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "100"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://passwordsleakcheck-pa.googleapis.com",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "1"
+		},
+		{
+			"level": "Información",
+			"reason": "Informativo",
+			"site": "https://passwordsleakcheck-pa.googleapis.com",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "100"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://192.168.56.103",
+			"@host": "192.168.56.103",
+			"@port": "80",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "20020",
+					"alertRef": "20020-3",
+					"alert": "Apache HTTP Server Version with Known Vulnerabilities",
+					"name": "Apache HTTP Server Version with Known Vulnerabilities",
+					"riskcode": "3",
+					"confidence": "1",
+					"riskdesc": "Alto (Baja)",
+					"desc": "<p>The server disclosed the version of a server side technology it is running via an HTTP response header, and that version is affected by known vulnerabilities. The version, header and vulnerabilities, listed by severity, are given in the other info. See the references for the details of each.</p><p>Note that some distributions backport security fixes without changing the version number, so check whether the fixes have actually been applied before reporting these as confirmed.</p>",
+					"instances":[ 
+						{
+							"id": "12",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.2.14",
+							"otherinfo": "The server disclosed that it is running Apache HTTP Server version 2.2.14 via the \"Server\" HTTP response header.\n\nThe version is followed by \"Ubuntu\", so this is probably a distribution package. Distributions usually backport security fixes without changing the version, so some or all of the vulnerabilities listed may already be fixed.\n\n54 known vulnerabilities: 0 critical, 9 high, 22 medium, 23 low.\n\nHigh: CVE-2010-0425, CVE-2010-2068, CVE-2011-3192, CVE-2014-0231, CVE-2016-8743, CVE-2017-3167, CVE-2017-3169, CVE-2017-7679, CVE-2017-9788\n\nMedium: CVE-2010-0408, CVE-2011-0419, CVE-2011-3348, CVE-2011-3368, CVE-2011-4317, CVE-2012-0053, CVE-2012-4558, CVE-2013-1896, CVE-2013-6438, CVE-2014-0118, CVE-2014-0226, CVE-2016-4975, CVE-2022-37436, CVE-2023-38709, CVE-2025-49812, CVE-2025-58098, CVE-2025-59775, CVE-2026-24072, CVE-2026-33006, CVE-2026-42528, CVE-2026-42535, CVE-2026-93546\n\nLow: CVE-2009-3560, CVE-2009-3720, CVE-2010-0434, CVE-2010-1452, CVE-2010-1623, CVE-2011-3607, CVE-2012-0031, CVE-2012-0883, CVE-2012-2687, CVE-2012-3499, CVE-2012-4557, CVE-2013-1862, CVE-2013-5704, CVE-2014-0098, CVE-2015-3183, CVE-2017-9798, CVE-2023-31122, CVE-2026-28780, CVE-2026-29169, CVE-2026-29170, CVE-2026-33857, CVE-2026-34032, CVE-2026-34059"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Upgrade Apache HTTP Server to a supported version which includes fixes for the listed vulnerabilities. Also configure the server not to disclose its version, e.g. by setting \"ServerTokens Prod\" and \"ServerSignature Off\".</p>",
+					"otherinfo": "<p>The server disclosed that it is running Apache HTTP Server version 2.2.14 via the \"Server\" HTTP response header.</p><p></p><p>The version is followed by \"Ubuntu\", so this is probably a distribution package. Distributions usually backport security fixes without changing the version, so some or all of the vulnerabilities listed may already be fixed.</p><p></p><p>54 known vulnerabilities: 0 critical, 9 high, 22 medium, 23 low.</p><p></p><p>High: CVE-2010-0425, CVE-2010-2068, CVE-2011-3192, CVE-2014-0231, CVE-2016-8743, CVE-2017-3167, CVE-2017-3169, CVE-2017-7679, CVE-2017-9788</p><p></p><p>Medium: CVE-2010-0408, CVE-2011-0419, CVE-2011-3348, CVE-2011-3368, CVE-2011-4317, CVE-2012-0053, CVE-2012-4558, CVE-2013-1896, CVE-2013-6438, CVE-2014-0118, CVE-2014-0226, CVE-2016-4975, CVE-2022-37436, CVE-2023-38709, CVE-2025-49812, CVE-2025-58098, CVE-2025-59775, CVE-2026-24072, CVE-2026-33006, CVE-2026-42528, CVE-2026-42535, CVE-2026-93546</p><p></p><p>Low: CVE-2009-3560, CVE-2009-3720, CVE-2010-0434, CVE-2010-1452, CVE-2010-1623, CVE-2011-3607, CVE-2012-0031, CVE-2012-0883, CVE-2012-2687, CVE-2012-3499, CVE-2012-4557, CVE-2013-1862, CVE-2013-5704, CVE-2014-0098, CVE-2015-3183, CVE-2017-9798, CVE-2023-31122, CVE-2026-28780, CVE-2026-29169, CVE-2026-29170, CVE-2026-33857, CVE-2026-34032, CVE-2026-34059</p>",
+					"reference": "<p>https://httpd.apache.org/security/vulnerabilities_24.html</p><p>https://httpd.apache.org/security/</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2010-0425</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2010-2068</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2011-3192</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2014-0231</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2016-8743</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2017-3167</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2017-3169</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2017-7679</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2017-9788</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2010-0408</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2011-0419</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2011-3348</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2011-3368</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2011-4317</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2012-0053</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2012-4558</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2013-1896</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2013-6438</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2014-0118</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2014-0226</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2016-4975</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2022-37436</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2023-38709</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-49812</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-58098</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2025-59775</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-24072</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-33006</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-42528</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-42535</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-93546</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2009-3560</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2009-3720</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2010-0434</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2010-1452</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2010-1623</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2011-3607</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2012-0031</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2012-0883</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2012-2687</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2012-3499</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2012-4557</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2013-1862</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2013-5704</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2014-0098</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2015-3183</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2017-9798</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2023-31122</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-28780</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-29169</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-29170</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-33857</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-34032</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/apache-known-vulnerabilities/#cve-2026-34059</p>",
+					"cweid": "1395",
+					"wascid": "13",
+					"sourceid": "3"
+				},
+				{
+					"pluginid": "40018",
+					"alertRef": "40018",
+					"alert": "Inyecci\u00F3n SQL - MySQL",
+					"name": "Inyecci\u00F3n SQL - MySQL",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "Alto (Media)",
+					"desc": "<p>Inyecci\u00F3n SQL puede ser posible.</p>",
+					"instances":[ 
+						{
+							"id": "120",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=%27&Submit=Submit",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/sqli\/ (Submit,id)",
+							"method": "GET",
+							"param": "id",
+							"attack": "'",
+							"evidence": "You have an error in your SQL syntax",
+							"otherinfo": "El RDBMS probablemente es [MySQL], dado que el mensaje de error coincide con la expresi\u00F3n regular [\\QYou have an error in your SQL syntax\\E] en los resultados HTML. \nLa vulnerabilidad se detect\u00F3 manipulando el par\u00E1metro para provocar un mensaje de error de base de datos que fue devuelto y reconocido."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>No conf\u00EDe en los datos de entrada del lado del cliente, incluso si existe una validaci\u00F3n del lado del cliente.</p><p>Como norma general, escriba la verificaci\u00F3n de los datos en el lado del servidor.</p><p>Si la aplicaci\u00F3n usa JDBC, use PreparedStatement o CallableStatement, con par\u00E1metros pasados \u200B\u200Bpor '?'</p><p>Si la aplicaci\u00F3n usa ASP, use objetos de comando ADO con verificaci\u00F3n de tipo fuerte y consultas parametrizadas.</p><p>Si se pueden usar los procedimientos almacenados de la base de datos, util\u00EDcelos.</p><p>\u00A1*No* concatene cadenas en consultas en el procedimiento almacenado, o use 'exec', 'exex immediate' o una funci\u00F3n equivalente!</p><p>No cree consultas SQL din\u00E1micas mediante la concatenaci\u00F3n de cadenas simples.</p><p>Escape todos los datos recibidos del cliente.</p><p>Aplique una 'lista de permitidos' para caracteres permitidos o una 'lista de denegados' para caracteres no permitidos en la entrada del usuario.</p><p>Aplique el principio de privilegio m\u00EDnimo utilizando el usuario de base de datos con el menor privilegio posible.</p><p>En particular, evite utilizar usuarios de bases de datos 'sa' o 'db-owner'. Esto no elimina la inyecci\u00F3n SQL, pero minimiza su impacto.</p><p>Otorgue el acceso m\u00EDnimo a la base de datos que sea necesario para la aplicaci\u00F3n.</p>",
+					"otherinfo": "<p>El RDBMS probablemente es [MySQL], dado que el mensaje de error coincide con la expresi\u00F3n regular [\\QYou have an error in your SQL syntax\\E] en los resultados HTML. </p><p>La vulnerabilidad se detect\u00F3 manipulando el par\u00E1metro para provocar un mensaje de error de base de datos que fue devuelto y reconocido.</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</p>",
+					"cweid": "89",
+					"wascid": "19",
+					"sourceid": "251"
+				},
+				{
+					"pluginid": "20020",
+					"alertRef": "20020-1",
+					"alert": "PHP Version with Known Vulnerabilities",
+					"name": "PHP Version with Known Vulnerabilities",
+					"riskcode": "3",
+					"confidence": "1",
+					"riskdesc": "Alto (Baja)",
+					"desc": "<p>The server disclosed the version of a server side technology it is running via an HTTP response header, and that version is affected by known vulnerabilities. The version, header and vulnerabilities, listed by severity, are given in the other info. See the references for the details of each.</p><p>Note that some distributions backport security fixes without changing the version number, so check whether the fixes have actually been applied before reporting these as confirmed.</p>",
+					"instances":[ 
+						{
+							"id": "13",
+							"uri": "http://192.168.56.103/dvwa/dvwa/css/login.css",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/dvwa\/css\/login.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "PHP/5.3.2",
+							"otherinfo": "The server disclosed that it is running PHP version 5.3.2 via the \"Server\" HTTP response header.\n\nThe version is followed by \"-1ubuntu4.30\", so this is probably a distribution package. Distributions usually backport security fixes without changing the version, so some or all of the vulnerabilities listed may already be fixed.\n\n58 known vulnerabilities: 4 critical, 12 high, 33 medium, 9 low.\n\nThe version disclosed is older than any version listed in the advisories, so it is assumed to be affected because older, end-of-life release branches rarely receive fixes.\n\nCritical: CVE-2023-3824, CVE-2024-1874, CVE-2026-109618, CVE-2026-109619\n\nHigh: CVE-2023-0662, CVE-2023-3823, CVE-2024-2757, CVE-2024-4577, CVE-2024-8929, CVE-2025-14179, CVE-2026-12184, CVE-2026-17543, CVE-2026-17544, CVE-2026-6722, CVE-2026-7263, CVE-2026-91765\n\nMedium: CVE-2024-11233, CVE-2024-11234, CVE-2024-11235, CVE-2024-11236, CVE-2024-8926, CVE-2024-8927, CVE-2024-8932, CVE-2025-1217, CVE-2025-1219, CVE-2025-14177, CVE-2025-14178, CVE-2025-14180, CVE-2025-14181, CVE-2025-1734, CVE-2025-1735, CVE-2025-1736, CVE-2025-1861, CVE-2025-6491, CVE-2026-14355, CVE-2026-17545, CVE-2026-6103, CVE-2026-6104, CVE-2026-6735, CVE-2026-7258, CVE-2026-7260, CVE-2026-7261, CVE-2026-7262, CVE-2026-91766, CVE-2026-91767, CVE-2026-91768, CVE-2026-91769, CVE-2026-92842, CVE-2026-93682\n\nLow: CVE-2023-0567, CVE-2023-3247, CVE-2024-3096, CVE-2024-8925, CVE-2024-9026, CVE-2025-1218, CVE-2025-1220, CVE-2026-7259, CVE-2026-7568"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Upgrade PHP to a supported version which includes fixes for the listed vulnerabilities. Also configure the server not to disclose the PHP version, e.g. by setting \"expose_php = Off\" in php.ini and suppressing version details in the \"Server\" header.</p>",
+					"otherinfo": "<p>The server disclosed that it is running PHP version 5.3.2 via the \"Server\" HTTP response header.</p><p></p><p>The version is followed by \"-1ubuntu4.30\", so this is probably a distribution package. Distributions usually backport security fixes without changing the version, so some or all of the vulnerabilities listed may already be fixed.</p><p></p><p>58 known vulnerabilities: 4 critical, 12 high, 33 medium, 9 low.</p><p></p><p>The version disclosed is older than any version listed in the advisories, so it is assumed to be affected because older, end-of-life release branches rarely receive fixes.</p><p></p><p>Critical: CVE-2023-3824, CVE-2024-1874, CVE-2026-109618, CVE-2026-109619</p><p></p><p>High: CVE-2023-0662, CVE-2023-3823, CVE-2024-2757, CVE-2024-4577, CVE-2024-8929, CVE-2025-14179, CVE-2026-12184, CVE-2026-17543, CVE-2026-17544, CVE-2026-6722, CVE-2026-7263, CVE-2026-91765</p><p></p><p>Medium: CVE-2024-11233, CVE-2024-11234, CVE-2024-11235, CVE-2024-11236, CVE-2024-8926, CVE-2024-8927, CVE-2024-8932, CVE-2025-1217, CVE-2025-1219, CVE-2025-14177, CVE-2025-14178, CVE-2025-14180, CVE-2025-14181, CVE-2025-1734, CVE-2025-1735, CVE-2025-1736, CVE-2025-1861, CVE-2025-6491, CVE-2026-14355, CVE-2026-17545, CVE-2026-6103, CVE-2026-6104, CVE-2026-6735, CVE-2026-7258, CVE-2026-7260, CVE-2026-7261, CVE-2026-7262, CVE-2026-91766, CVE-2026-91767, CVE-2026-91768, CVE-2026-91769, CVE-2026-92842, CVE-2026-93682</p><p></p><p>Low: CVE-2023-0567, CVE-2023-3247, CVE-2024-3096, CVE-2024-8925, CVE-2024-9026, CVE-2025-1218, CVE-2025-1220, CVE-2026-7259, CVE-2026-7568</p>",
+					"reference": "<p>https://www.php.net/supported-versions.php</p><p>https://github.com/php/php-src/security/advisories</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2023-3824</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-1874</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-109618</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-109619</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2023-0662</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2023-3823</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-2757</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-4577</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-8929</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-14179</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-12184</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-17543</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-17544</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-6722</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7263</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-91765</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-11233</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-11234</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-11235</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-11236</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-8926</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-8927</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-8932</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1217</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1219</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-14177</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-14178</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-14180</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-14181</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1734</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1735</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1736</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1861</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-6491</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-14355</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-17545</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-6103</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-6104</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-6735</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7258</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7260</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7261</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7262</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-91766</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-91767</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-91768</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-91769</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-92842</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-93682</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2023-0567</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2023-3247</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-3096</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-8925</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2024-9026</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1218</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2025-1220</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7259</p><p>https://www.zaproxy.org/docs/desktop/addons/passive-scan-rules/php-known-vulnerabilities/#cve-2026-7568</p>",
+					"cweid": "1395",
+					"wascid": "13",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "10202",
+					"alertRef": "10202",
+					"alert": "Ausencia de Tokens Anti-CSRF",
+					"name": "Ausencia de Tokens Anti-CSRF",
+					"riskcode": "2",
+					"confidence": "1",
+					"riskdesc": "Medio (Baja)",
+					"desc": "<p>No se encontraron tokens Anti-CSRF en formulario de env\u00EDo HTML.</p><p>Una solicutud falsa entre sitios en un ataque que compromete y obliga a una v\u00EDctima a enviar su solicitud HTTP a un destino objetivo sin su conocimiento o intenci\u00F3n para poder realizar una acci\u00F3n como v\u00EDctima. La causa oculta es la funcionalidad de la aplicaci\u00F3n utilizando acciones de URL/formulario que pueden ser adivinados de forma repetible. La naturaleza del ataque es que CSRG explota la confianza que un sitio web proporciona a un usuario. Por el contrario, las cadenas de comandos de los sitios cruzados (XSS) explotan la confianza que un usuario proporciona en un sitio web. Al igual que XSS, los ataques CSRG no son de forma necesaria de sitios cruzados, pero hay la posibilidad de que si pueden serlo. La falsificaci\u00F3n de las solicitudes ente los sitios tambi\u00E9n se conoce como CSRF, XSRG, ataques con un solo clic, montaje de sesi\u00F3n, diputado confundido y navegaci\u00F3n en alta mar.</p><p></p><p>Los ataques de CSRG son muy efectivos en varias situaciones, que incluyen:</p><p>*La victima tiene una sesi\u00F3n activa en el sitio de destino.</p><p>    *La v\u00EDctima se autoriza por medio de la autenticaci\u00F3n HTTP en el sitio de destino.</p><p>    *La v\u00EDctima se encuentra en la misma red local que el sitio de destino.</p><p></p><p>CSRF se ha utilizado especialmente para poder realizar una acci\u00F3n contra un sitio objetivo utilizando los privilegios de la v\u00EDctima, pero se han revelado t\u00E9cnicas recientes para difundir informaci\u00F3n al obtener el acceso a la respuesta. El riesgo de divulgaci\u00F3n de informaci\u00F3n aumenta de forma dr\u00E1stica cuando el sitio de destino se encuentra vulnerable a XSS, porque XSS se puede utilizar como una plataforma para CSRF, lo que le permite al atacante que opere desde adentro de los l\u00EDites de la misma pol\u00EDtica de origen.</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form action=\"login.php\" method=\"post\">",
+							"otherinfo": "No se ha encontrado ning\u00FAn token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: \"Login\" \"password\" \"username\" ]."
+						},
+						{
+							"id": "116",
+							"uri": "http://192.168.56.103/dvwa/security.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/security.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form action=\"#\" method=\"POST\">",
+							"otherinfo": "No se ha encontrado ning\u00FAn token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: \"seclev_submit\" ]."
+						},
+						{
+							"id": "104",
+							"uri": "http://192.168.56.103/dvwa/setup.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/setup.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form action=\"#\" method=\"post\">",
+							"otherinfo": "No se ha encontrado ning\u00FAn token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: \"create_db\" ]."
+						},
+						{
+							"id": "76",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/xss_s/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/xss_s\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" name=\"guestform\" onsubmit=\"return validate_form(this)\">",
+							"otherinfo": "No se ha encontrado ning\u00FAn token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: \"btnSign\" \"txtName\" ]."
+						},
+						{
+							"id": "86",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/xss_s/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/xss_s\/ ()(btnSign,mtxMessage,txtName)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "<form method=\"post\" name=\"guestform\" onsubmit=\"return validate_form(this)\">",
+							"otherinfo": "No se ha encontrado ning\u00FAn token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: \"btnSign\" \"txtName\" ]."
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Fase: Arquitectura y Dise\u00F1o</p><p>Utilizar una biblioteca o framework verificado y confiable que evite esta vulnerabilidad o proporcione elementos que faciliten evitarla.</p><p>Por ejemplo, utilice el paquete anti-CSRG como el CSRGuard de OWASP.</p><p></p><p>Fase: Implementaci\u00F3n</p><p>Aseg\u00FArese de que su aplicaci\u00F3n est\u00E9 libre de fallas de secuencias de comandos entre sitios, ya que la mayor\u00EDa de las defensas de CSRF pueden detenerse por alto por medio del uso de secuencias de comandos manejadas por el atacante.</p><p></p><p>Fase: Arquitectura y Dise\u00F1o</p><p>Origina un nonce \u00FAnico para cada uno de los formularios, coloque el nonce en el formularo y confirme la independencia al obtener el formulario. Aseg\u00FArese de que el nonce no sea predecible (CWE-330).</p><p>Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.</p><p></p><p>Identificar las operaciones que sean especialmente peligrosas. Cuando el usuario desarrolla una operaci\u00F3n peligrosa, env\u00EDe una solicitud de confirmaci\u00F3n de forma separada para poder garantizar que el usuario tenga la intenci\u00F3n de desarrollar esa operaci\u00F3n.</p><p>Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.</p><p></p><p>Utilice el control de gesti\u00F3n de la sesi\u00F3n de ESAPI.</p><p>Este control introduce un elemento para CSRF.</p><p></p><p>No utilice el m\u00E9todo GET para ninguna de las solicitudes que puedan desencadenar un cambio de estado.</p><p></p><p>Fase: Implementaci\u00F3n</p><p>Revise que la solicitud se cre\u00F3 en la p\u00E1gina esperada. Esto podr\u00EDa quebrar la funcionalidad aut\u00E9ntica, ya que los usuarios o los representantes puede ser que hayan desactivado el env\u00EDo de Referer por motivos de privacidad.</p>",
+					"otherinfo": "<p>No se ha encontrado ning\u00FAn token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: \"Login\" \"password\" \"username\" ].</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/352.html</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "3"
+				},
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Cabecera Content Security Policy (CSP) no configurada",
+					"name": "Cabecera Content Security Policy (CSP) no configurada",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medio (Alta)",
+					"desc": "<p>La Pol\u00EDtica de seguridad de contenido (CSP) es una capa adicional de seguridad que ayuda a detectar y mitigar ciertos tipos de ataques, incluidos Cross Site Scripting (XSS) y ataques de inyecci\u00F3n de datos. Estos ataques se utilizan para todo, desde el robo de datos hasta la desfiguraci\u00F3n del sitio o la distribuci\u00F3n de malware. CSP proporciona un conjunto de encabezados HTTP est\u00E1ndar que permiten a los propietarios de sitios web declarar fuentes de contenido aprobadas que los navegadores deber\u00EDan poder cargar en esa p\u00E1gina; los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, im\u00E1genes y objetos incrustados como applets de Java, ActiveX, archivos de audio y video.</p>",
+					"instances":[ 
+						{
+							"id": "25",
+							"uri": "http://192.168.56.103/dvwa/index.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/index.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/sqli\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/sqli\/ (Submit,id)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/xss_r/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/xss_r\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Aseg\u00FArese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. est\u00E9 configurado para establecer la cabecera Content-Security-Policy.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "0",
+					"alertRef": "0",
+					"alert": "Directory Browsing (Exploraci\u00F3n de directorios)",
+					"name": "Directory Browsing (Exploraci\u00F3n de directorios)",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medio (Media)",
+					"desc": "<p>Es posible ver el listado de directorios. El listado de directorios puede revelar scripts ocultos, archivos incluidos, archivos de respaldo de c\u00F3digo fuente, etc., los cuales pueden ser accedidos para leer informaci\u00F3n sensible.</p>",
+					"instances":[ 
+						{
+							"id": "121",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/",
+							"method": "GET",
+							"param": "",
+							"attack": "http://192.168.56.103/dvwa/vulnerabilities/",
+							"evidence": "Parent Directory",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Desactiva la exploraci\u00F3n de directorios. Si necesitas tenerlo activado, aseg\u00FArate de que los archivos listados no conlleven riesgos.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://httpd.apache.org/docs/current/mod/core.html#options</p>",
+					"cweid": "548",
+					"wascid": "48",
+					"sourceid": "948"
+				},
+				{
+					"pluginid": "10020",
+					"alertRef": "10020-1",
+					"alert": "Falta de cabecera Anti-Clickjacking",
+					"name": "Falta de cabecera Anti-Clickjacking",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medio (Media)",
+					"desc": "<p>La respuesta no protege contra ataques de \"ClickJacking\". Debes incluir Content-Security-Policy con la directiva \"frame-ancestors\" o X-Frame-Options.</p>",
+					"instances":[ 
+						{
+							"id": "22",
+							"uri": "http://192.168.56.103/dvwa/index.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/index.php",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/sqli\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/sqli\/ (Submit,id)",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/xss_r/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/xss_r\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Los navegadores web modernos admiten las cabeceras HTTP Content-Security-Policy y X-Frame-Options. Aseg\u00FArese de que una de ellas est\u00E1 configurada en todas las p\u00E1ginas web devueltas por su sitio/aplicaci\u00F3n.</p><p>Si espera que la p\u00E1gina est\u00E9 enmarcada solo por p\u00E1ginas en su servidor (por ejemplo, si forma parte de un FRAMESET), utilice SAMEORIGIN; de lo contrario, si no espera que la p\u00E1gina est\u00E9 enmarcada, utilice DENY. Alternativamente, considere implementar la directiva \"frame-ancestors\" de la Pol\u00EDtica de Seguridad de Contenidos.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</p>",
+					"cweid": "1021",
+					"wascid": "15",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "10010",
+					"alertRef": "10010",
+					"alert": "Cookie Sin Flag HttpOnly",
+					"name": "Cookie Sin Flag HttpOnly",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Bajo (Media)",
+					"desc": "<p>Se ha establecido una cookie sin el flag HttpOnly, lo que significa que JavaScript puede acceder a la cookie. Si un script malicioso puede ser ejecutado en esta p\u00E1gina, entonces la cookie ser\u00E1 accesible y puede ser transmitida a otro sitio. Si se trata de una cookie de sesi\u00F3n, el secuestro de sesi\u00F3n puede ser posible.</p>",
+					"instances":[ 
+						{
+							"id": "4",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "PHPSESSID",
+							"attack": "",
+							"evidence": "Set-Cookie: PHPSESSID",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "security",
+							"attack": "",
+							"evidence": "Set-Cookie: security",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Aseg\u00FArese de que la flag HttpOnly est\u00E1 establecida para todas las cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-community/HttpOnly</p>",
+					"cweid": "1004",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10054",
+					"alertRef": "10054-1",
+					"alert": "Cookie sin el atributo SameSite",
+					"name": "Cookie sin el atributo SameSite",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Bajo (Media)",
+					"desc": "<p>Se ha establecido una cookie sin el atributo SameSite, lo que significa que la cookie puede ser enviada como resultado de una solicitud 'cross-site'. El atributo SameSite es una medida eficaz para contrarrestar la falsificaci\u00F3n de peticiones entre sitios, la inclusi\u00F3n de scripts entre sitios y los ataques de sincronizaci\u00F3n.</p>",
+					"instances":[ 
+						{
+							"id": "7",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "PHPSESSID",
+							"attack": "",
+							"evidence": "Set-Cookie: PHPSESSID",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "security",
+							"attack": "",
+							"evidence": "Set-Cookie: security",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Aseg\u00FArese que el atributo SameSite est\u00E1 establecido como 'lax' o idealmente 'strict' para todas las cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site</p>",
+					"cweid": "1275",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10037",
+					"alertRef": "10037",
+					"alert": "El servidor divulga informaci\u00F3n mediante un campo(s) de encabezado de respuesta HTTP ''''X-Powered-By''''",
+					"name": "El servidor divulga informaci\u00F3n mediante un campo(s) de encabezado de respuesta HTTP ''''X-Powered-By''''",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Bajo (Media)",
+					"desc": "<p>El servidor de la web/aplicaci\u00F3n est\u00E1 divulgando informaci\u00F3n mediante uno o m\u00E1s encabezados de respuesta HTTP ''''X-Powered-By''''. El acceso a tal informaci\u00F3n podr\u00EDa facilitarle a los atacantes la identificaci\u00F3n de otros marcos/componentes de los que su aplicaci\u00F3n web depende y las vulnerabilidades a las que pueden estar sujetos tales componentes.</p>",
+					"instances":[ 
+						{
+							"id": "14",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/5.3.2-1ubuntu4.30",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://192.168.56.103/dvwa/index.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/index.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/5.3.2-1ubuntu4.30",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/5.3.2-1ubuntu4.30",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/sqli\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/5.3.2-1ubuntu4.30",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php ()(Login,password,username)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: PHP/5.3.2-1ubuntu4.30",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Aseg\u00FArese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. est\u00E1 configurado para suprimir las cabeceras \"X-Powered-By\".</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10036",
+					"alertRef": "10036-2",
+					"alert": "El servidor filtra informaci\u00F3n de versi\u00F3n a trav\u00E9s del campo \"Server\" del encabezado de respuesta HTTP",
+					"name": "El servidor filtra informaci\u00F3n de versi\u00F3n a trav\u00E9s del campo \"Server\" del encabezado de respuesta HTTP",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Bajo (Alta)",
+					"desc": "<p>El servidor web/aplicaci\u00F3n est\u00E1 filtrando informaci\u00F3n de versi\u00F3n a trav\u00E9s de la cabecera de respuesta HTTP \"Server\". El acceso a dicha informaci\u00F3n puede facilitar a los atacantes la identificaci\u00F3n de otras vulnerabilidades a las que est\u00E1 sujeto su servidor web/aplicaci\u00F3n.</p>",
+					"instances":[ 
+						{
+							"id": "10",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.2.14 (Ubuntu) mod_mono/2.4.3 PHP/5.3.2-1ubuntu4.30 with Suhosin-Patch proxy_html/3.0.1 mod_python/3.3.1 Python/2.6.5 mod_ssl/2.2.14 OpenSSL/0.9.8k Phusion_Passenger/4.0.38 mod_perl/2.0.4 Perl/v5.10.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://192.168.56.103/dvwa/dvwa/css/login.css",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/dvwa\/css\/login.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.2.14 (Ubuntu) mod_mono/2.4.3 PHP/5.3.2-1ubuntu4.30 with Suhosin-Patch proxy_html/3.0.1 mod_python/3.3.1 Python/2.6.5 mod_ssl/2.2.14 OpenSSL/0.9.8k Phusion_Passenger/4.0.38 mod_perl/2.0.4 Perl/v5.10.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://192.168.56.103/dvwa/dvwa/css/main.css",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/dvwa\/css\/main.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.2.14 (Ubuntu) mod_mono/2.4.3 PHP/5.3.2-1ubuntu4.30 with Suhosin-Patch proxy_html/3.0.1 mod_python/3.3.1 Python/2.6.5 mod_ssl/2.2.14 OpenSSL/0.9.8k Phusion_Passenger/4.0.38 mod_perl/2.0.4 Perl/v5.10.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.2.14 (Ubuntu) mod_mono/2.4.3 PHP/5.3.2-1ubuntu4.30 with Suhosin-Patch proxy_html/3.0.1 mod_python/3.3.1 Python/2.6.5 mod_ssl/2.2.14 OpenSSL/0.9.8k Phusion_Passenger/4.0.38 mod_perl/2.0.4 Perl/v5.10.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php ()(Login,password,username)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.2.14 (Ubuntu) mod_mono/2.4.3 PHP/5.3.2-1ubuntu4.30 with Suhosin-Patch proxy_html/3.0.1 mod_python/3.3.1 Python/2.6.5 mod_ssl/2.2.14 OpenSSL/0.9.8k Phusion_Passenger/4.0.38 mod_perl/2.0.4 Perl/v5.10.1",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Aseg\u00FArese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. est\u00E1 configurado para suprimir la cabecera \"Server\" o proporcionar detalles gen\u00E9ricos.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://httpd.apache.org/docs/current/mod/core.html#servertokens</p><p>https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "Falta encabezado X-Content-Type-Options",
+					"name": "Falta encabezado X-Content-Type-Options",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Bajo (Media)",
+					"desc": "<p>La cabecera Anti-MIME-Sniffing X-Content-Type-Options no se ha establecido en 'nosniff'. Esto permite que las versiones anteriores de Internet Explorer y Chrome realicen MIME-sniffing en el cuerpo de la respuesta, lo que puede provocar que el cuerpo d\u00E9 la respuesta se interprete y se muestre como un tipo de contenido distinto del tipo de contenido declarado. Las versiones actuales (principios de 2014) y heredadas de Firefox utilizar\u00E1n el tipo de contenido declarado (si se establece uno), en lugar de realizar MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "16",
+							"uri": "http://192.168.56.103/dvwa/dvwa/css/login.css",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/dvwa\/css\/login.css",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Este problema a\u00FAn se aplica a las p\u00E1ginas de tipo error (401, 403, 500, etc.), ya que esas p\u00E1ginas a menudo se ven afectadas por problemas de inyecci\u00F3n, en cuyo caso a\u00FAn existe la preocupaci\u00F3n de que los navegadores husmeen las p\u00E1ginas lejos de su tipo de contenido real.\nEn el umbral \u00ABAlto\u00BB esta regla de an\u00E1lisis no alertar\u00E1 sobre respuestas de error del cliente o servidor."
+						},
+						{
+							"id": "28",
+							"uri": "http://192.168.56.103/dvwa/dvwa/css/main.css",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/dvwa\/css\/main.css",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Este problema a\u00FAn se aplica a las p\u00E1ginas de tipo error (401, 403, 500, etc.), ya que esas p\u00E1ginas a menudo se ven afectadas por problemas de inyecci\u00F3n, en cuyo caso a\u00FAn existe la preocupaci\u00F3n de que los navegadores husmeen las p\u00E1ginas lejos de su tipo de contenido real.\nEn el umbral \u00ABAlto\u00BB esta regla de an\u00E1lisis no alertar\u00E1 sobre respuestas de error del cliente o servidor."
+						},
+						{
+							"id": "30",
+							"uri": "http://192.168.56.103/dvwa/dvwa/js/dvwaPage.js",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/dvwa\/js\/dvwaPage.js",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Este problema a\u00FAn se aplica a las p\u00E1ginas de tipo error (401, 403, 500, etc.), ya que esas p\u00E1ginas a menudo se ven afectadas por problemas de inyecci\u00F3n, en cuyo caso a\u00FAn existe la preocupaci\u00F3n de que los navegadores husmeen las p\u00E1ginas lejos de su tipo de contenido real.\nEn el umbral \u00ABAlto\u00BB esta regla de an\u00E1lisis no alertar\u00E1 sobre respuestas de error del cliente o servidor."
+						},
+						{
+							"id": "32",
+							"uri": "http://192.168.56.103/dvwa/index.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/index.php",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Este problema a\u00FAn se aplica a las p\u00E1ginas de tipo error (401, 403, 500, etc.), ya que esas p\u00E1ginas a menudo se ven afectadas por problemas de inyecci\u00F3n, en cuyo caso a\u00FAn existe la preocupaci\u00F3n de que los navegadores husmeen las p\u00E1ginas lejos de su tipo de contenido real.\nEn el umbral \u00ABAlto\u00BB esta regla de an\u00E1lisis no alertar\u00E1 sobre respuestas de error del cliente o servidor."
+						},
+						{
+							"id": "15",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Este problema a\u00FAn se aplica a las p\u00E1ginas de tipo error (401, 403, 500, etc.), ya que esas p\u00E1ginas a menudo se ven afectadas por problemas de inyecci\u00F3n, en cuyo caso a\u00FAn existe la preocupaci\u00F3n de que los navegadores husmeen las p\u00E1ginas lejos de su tipo de contenido real.\nEn el umbral \u00ABAlto\u00BB esta regla de an\u00E1lisis no alertar\u00E1 sobre respuestas de error del cliente o servidor."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Aseg\u00FArese de que la aplicaci\u00F3n/servidor web establece el encabezado Content-Type adecuadamente, y que establece el encabezado X-Content-Type-Options a 'nosniff' para todas las p\u00E1ginas web.</p><p>Si es posible, aseg\u00FArese de que el usuario final utiliza un navegador web moderno y compatible con los est\u00E1ndares que no realiza MIME-sniffing en absoluto, o que puede ser dirigido por la aplicaci\u00F3n web/servidor web para que no realice MIME-sniffing.</p>",
+					"otherinfo": "<p>Este problema a\u00FAn se aplica a las p\u00E1ginas de tipo error (401, 403, 500, etc.), ya que esas p\u00E1ginas a menudo se ven afectadas por problemas de inyecci\u00F3n, en cuyo caso a\u00FAn existe la preocupaci\u00F3n de que los navegadores husmeen las p\u00E1ginas lejos de su tipo de contenido real.</p><p>En el umbral \u00ABAlto\u00BB esta regla de an\u00E1lisis no alertar\u00E1 sobre respuestas de error del cliente o servidor.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "Atributo de elemento HTML controlable por el usuario (XSS potencial)",
+					"name": "Atributo de elemento HTML controlable por el usuario (XSS potencial)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informativo (Baja)",
+					"desc": "<p>Esta comprobaci\u00F3n examina la entrada proporcionada por el usuario en par\u00E1metros de cadenas de consulta y datos POST para identificar d\u00F3nde podr\u00EDan estar controlados ciertos valores de atributos HTML. Esto proporciona detecci\u00F3n de puntos calientes para XSS (cross-site scripting) que requerir\u00E1n una revisi\u00F3n adicional por parte de un analista de seguridad para determinar la explotabilidad.</p>",
+					"instances":[ 
+						{
+							"id": "51",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/sqli\/ (Submit,id)",
+							"method": "GET",
+							"param": "Submit",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Se han encontrado valores de atributos HTML controlados por el usuario. Intente inyectar caracteres especiales para ver si es posible XSS. La p\u00E1gina en la siguiente URL parece incluir una entrada de usuario en una etiqueta [input] atributo [type] La entrada de usuario encontrada era:Submit=Submit El valor controlado por el usuario era:submit."
+						},
+						{
+							"id": "88",
+							"uri": "http://192.168.56.103/dvwa/vulnerabilities/xss_s/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/vulnerabilities\/xss_s\/ ()(btnSign,mtxMessage,txtName)",
+							"method": "POST",
+							"param": "btnSign",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Se han encontrado valores de atributos HTML controlados por el usuario. Intente inyectar caracteres especiales para ver si es posible XSS. La p\u00E1gina en la siguiente URL parece incluir una entrada de usuario en una etiqueta [input] atributo [value] La entrada de usuario encontrada era:btnSign=Sign Guestbook El valor controlado por el usuario era:sign guestbook."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>V\u00E1lida la entrada y sanea la salida antes de escribirla en cualquier atributo HTML.</p>",
+					"otherinfo": "<p>Se han encontrado valores de atributos HTML controlados por el usuario. Intente inyectar caracteres especiales para ver si es posible XSS. La p\u00E1gina en la siguiente URL parece incluir una entrada de usuario en una etiqueta [input] atributo [type] La entrada de usuario encontrada era:Submit=Submit El valor controlado por el usuario era:submit.</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "37"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Divulgaci\u00F3n de informaci\u00F3n - Comentarios sospechosos",
+					"name": "Divulgaci\u00F3n de informaci\u00F3n - Comentarios sospechosos",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informativo (Media)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "105",
+							"uri": "http://192.168.56.103/dvwa/setup.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/setup.php",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- Create db button -->",
+							"otherinfo": "The following pattern was used: \\bDB\\b and was detected in likely comment: \"<!-- Create db button -->\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Eliminar todos los comentarios que muestren informaci\u00F3n que pueda ayudar a un atacante y solucionar el problema al que se refieren.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bDB\\b and was detected in likely comment: \"<!-- Create db button -->\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "53"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Petici\u00F3n de Autenticaci\u00F3n Identificada",
+					"name": "Petici\u00F3n de Autenticaci\u00F3n Identificada",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informativo (Alta)",
+					"desc": "<p>La petici\u00F3n en cuesti\u00F3n se ha identificado como una petici\u00F3n de autenticaci\u00F3n. El campo \"Otra informaci\u00F3n\" contiene un conjunto de l\u00EDneas key=vvalue que identifican cualquier campo relevante. Si la solicitud est\u00E1 en un contexto que tiene un m\u00E9todo de autenticaci\u00F3n configurado como \"Detecci\u00F3n autom\u00E1tica\", esta regla cambiar\u00E1 la autenticaci\u00F3n para que coincida con la petici\u00F3n identificada.</p>",
+					"instances":[ 
+						{
+							"id": "23",
+							"uri": "http://192.168.56.103/dvwa/login.php",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/login.php ()(Login,password,username)",
+							"method": "POST",
+							"param": "Login",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=Login\nuserValue=Login\npasswordParam=password\nreferer=http://192.168.56.103/dvwa/login.php"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.</p>",
+					"otherinfo": "<p>userParam=Login</p><p>userValue=Login</p><p>passwordParam=password</p><p>referer=http://192.168.56.103/dvwa/login.php</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "16"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Respuesta de Gesti\u00F3n de Sesi\u00F3n Identificada",
+					"name": "Respuesta de Gesti\u00F3n de Sesi\u00F3n Identificada",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informativo (Media)",
+					"desc": "<p>Se ha identificado que la respuesta dada contiene un token de gesti\u00F3n de sesi\u00F3n. El campo 'Other Info' contiene un conjunto de tokens de cabecera que pueden utilizarse en el m\u00E9todo Header Based Session Management (gesti\u00F3n de sesi\u00F3n basado en cabecera). Si la petici\u00F3n se encuentra en un contexto que tiene un m\u00E9todo Session Management establecido en \"Auto-Detect\", esta regla cambiar\u00E1 la gesti\u00F3n de sesi\u00F3n para utilizar los tokens identificados.</p>",
+					"instances":[ 
+						{
+							"id": "0",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "PHPSESSID",
+							"attack": "",
+							"evidence": "PHPSESSID",
+							"otherinfo": "cookie:PHPSESSID"
+						},
+						{
+							"id": "2",
+							"uri": "http://192.168.56.103/dvwa/",
+							"nodeName": "http:\/\/192.168.56.103\/dvwa\/",
+							"method": "GET",
+							"param": "PHPSESSID",
+							"attack": "",
+							"evidence": "PHPSESSID",
+							"otherinfo": "cookie:PHPSESSID"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.</p>",
+					"otherinfo": "<p>cookie:PHPSESSID</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "1"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

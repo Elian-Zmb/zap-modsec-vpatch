@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zap-modsec-vpatch</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --neutral: #475569;
+      --neutral-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .panel-head h2 { margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--neutral);
+    }
+    input[type="file"], select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .checkbox input { width: 16px; height: 16px; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    button.secondary:hover { background: #f8fafc; }
+    button.danger {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid #fecaca;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    button.danger:hover { background: #fee2e2; }
+    button.danger.armed {
+      background: #fee2e2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+    button.danger.armed:hover { background: #fecaca; }
+    .message {
+      min-height: 1.3em;
+      margin: 14px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .message.ok { color: var(--ok); }
+    .message.error { color: var(--bad); }
+    .summary {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    td.detail {
+      max-width: 330px;
+      color: var(--neutral);
+    }
+    td.empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.active { color: var(--ok); background: var(--ok-bg); }
+    .badge.rejected { color: var(--bad); background: var(--bad-bg); }
+    .badge.reverted { color: var(--warn); background: var(--warn-bg); }
+    .badge.retired { color: var(--neutral); background: var(--neutral-bg); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>zap-modsec-vpatch</h1>
+      <p>Parcheo virtual determinista sobre ModSecurity v3 + OWASP CRS v4.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Aplicar parche</h2>
+      <div class="grid">
+        <label>
+          Reporte OWASP ZAP (.json o .xml)
+          <input id="reportFile" type="file"
+                 accept=".json,.xml,application/json,application/xml,text/xml">
+        </label>
+        <label>
+          O seleccionar un reporte existente
+          <select id="reportName">
+            <option value="">— Seleccionar —</option>
+          </select>
+        </label>
+      </div>
+      <label class="checkbox">
+        <input id="confirm" type="checkbox" checked>
+        Confirmar en DVWA (M1)
+      </label>
+      <button id="applyBtn">Aplicar parche</button>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Estado de parches</h2>
+        <button id="refreshBtn" class="secondary" type="button">Actualizar</button>
+      </div>
+      <p id="summary" class="summary">Cargando estado…</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>rule_id</th>
+              <th>CWE</th>
+              <th>method</th>
+              <th>path</th>
+              <th>param</th>
+              <th>version</th>
+              <th>status</th>
+              <th>detail</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="patchBody">
+            <tr><td colspan="9" class="empty">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fileInput = $("reportFile");
+    const reportSelect = $("reportName");
+    const confirmBox = $("confirm");
+    const message = $("message");
+    let armedRetireButton = null;
+
+    function setMessage(text, kind) {
+      message.textContent = text;
+      message.className = "message" + (kind ? " " + kind : "");
+    }
+
+    async function fetchJson(url, options) {
+      const response = await fetch(url, options);
+      let data = {};
+      try { data = await response.json(); } catch (_) { data = {}; }
+      if (!response.ok) {
+        throw new Error(data.detail || ("HTTP " + response.status));
+      }
+      return data;
+    }
+
+    async function loadReports() {
+      try {
+        const data = await fetchJson("/api/reports");
+        reportSelect.innerHTML = '<option value="">— Seleccionar —</option>';
+        for (const name of (data.reports || [])) {
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = name;
+          reportSelect.appendChild(option);
+        }
+      } catch (error) {
+        setMessage("No se pudieron cargar los reportes: " + error.message, "error");
+      }
+    }
+
+    function addCell(row, value, className) {
+      const cell = document.createElement("td");
+      cell.textContent = value === null || value === undefined ? "" : String(value);
+      if (className) cell.className = className;
+      row.appendChild(cell);
+      return cell;
+    }
+
+    function statusBadge(status) {
+      const span = document.createElement("span");
+      span.className = "badge " + status;
+      span.textContent = status;
+      return span;
+    }
+
+    function renderStatus(report) {
+      const body = $("patchBody");
+      armedRetireButton = null;
+      body.innerHTML = "";
+      const patches = report.patches || [];
+      const counts = report.by_status || {};
+      $("summary").textContent =
+        "Total: " + (report.total_patches || 0) +
+        " · active: " + (counts.active || 0) +
+        " · rejected: " + (counts.rejected || 0) +
+        " · reverted: " + (counts.reverted || 0) +
+        " · retired: " + (counts.retired || 0);
+
+      if (patches.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 9;
+        cell.className = "empty";
+        cell.textContent = "No hay parches registrados todavía.";
+        row.appendChild(cell);
+        body.appendChild(row);
+        return;
+      }
+
+      for (const patch of patches) {
+        const row = document.createElement("tr");
+        addCell(row, patch.rule_id);
+        addCell(row, "CWE-" + patch.cwe_id);
+        addCell(row, patch.method);
+        addCell(row, patch.path);
+        addCell(row, patch.param);
+        addCell(row, "v" + patch.version);
+        const statusCell = document.createElement("td");
+        statusCell.appendChild(statusBadge(patch.status));
+        row.appendChild(statusCell);
+        addCell(row, patch.detail, "detail");
+        const actions = document.createElement("td");
+        if (patch.status === "active") {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "danger";
+          button.textContent = "Retirar parche";
+          button.dataset.findingId = patch.finding_id;
+          actions.appendChild(button);
+        }
+        row.appendChild(actions);
+        body.appendChild(row);
+      }
+    }
+
+    async function loadStatus() {
+      try {
+        renderStatus(await fetchJson("/api/status"));
+      } catch (error) {
+        setMessage("No se pudo cargar el estado: " + error.message, "error");
+      }
+    }
+
+    async function applyPatch() {
+      const file = fileInput.files[0];
+      const name = reportSelect.value;
+      if (!file && !name) {
+        setMessage("Seleccione un archivo o un reporte existente.", "error");
+        return;
+      }
+
+      const form = new FormData();
+      if (file) {
+        form.append("report_file", file);
+      } else {
+        form.append("report_name", name);
+      }
+      form.append("confirm", confirmBox.checked ? "true" : "false");
+
+      $("applyBtn").disabled = true;
+      setMessage("Ejecutando pipeline M1 → M5…", "info");
+      try {
+        const result = await fetchJson("/api/apply", {
+          method: "POST",
+          body: form,
+        });
+        setMessage(
+          "Pipeline completado: " + result.ingested_count +
+          " hallazgos, " + result.confirmed_count + " confirmados, " +
+          (result.patch_records || []).length + " parches procesados.",
+          "ok"
+        );
+        await loadStatus();
+      } catch (error) {
+        setMessage("Error: " + error.message, "error");
+      } finally {
+        $("applyBtn").disabled = false;
+      }
+    }
+
+    function setRetireButtonState(button, mode) {
+      if (!button) return;
+      if (mode === "busy") {
+        button.disabled = true;
+        button.textContent = "Retirando…";
+        button.setAttribute("aria-busy", "true");
+        return;
+      }
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      if (mode === "armed") {
+        button.textContent = "¿Confirmar retiro?";
+        button.classList.add("armed");
+        button.dataset.armed = "true";
+      } else {
+        button.textContent = "Retirar parche";
+        button.classList.remove("armed");
+        delete button.dataset.armed;
+      }
+    }
+
+    async function retirePatch(button) {
+      const findingId = button.dataset.findingId;
+      if (!findingId) {
+        setMessage("No se pudo identificar el parche a retirar.", "error");
+        return;
+      }
+
+      setRetireButtonState(button, "busy");
+      setMessage("Retirando parche " + findingId + "…", "info");
+      try {
+        const record = await fetchJson(
+          "/api/retire/" + encodeURIComponent(findingId),
+          { method: "POST", headers: { Accept: "application/json" } }
+        );
+        setMessage("Parche " + record.rule_id + " retirado.", "ok");
+      } catch (error) {
+        setMessage(
+          "No se pudo retirar el parche: " + error.message,
+          "error"
+        );
+        setRetireButtonState(button, "idle");
+      } finally {
+        await loadStatus();
+      }
+    }
+
+    $("applyBtn").addEventListener("click", applyPatch);
+    $("refreshBtn").addEventListener("click", loadStatus);
+
+    // Delegación: el <tbody> se re-renderiza en cada loadStatus(), así que el
+    // listener permanece en el contenedor y no en los botones efímeros.
+    $("patchBody").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-finding-id]");
+      if (!button || button.disabled) return;
+
+      if (button.dataset.armed === "true") {
+        armedRetireButton = null;
+        retirePatch(button);
+        return;
+      }
+
+      if (armedRetireButton && armedRetireButton !== button) {
+        setRetireButtonState(armedRetireButton, "idle");
+      }
+      armedRetireButton = button;
+      setRetireButtonState(button, "armed");
+      setMessage(
+        "Pulse de nuevo «¿Confirmar retiro?» para retirar el parche " +
+          button.dataset.findingId + ".",
+        "info"
+      );
+    });
+
+    loadReports();
+    loadStatus();
+  </script>
+</body>
+</html>
