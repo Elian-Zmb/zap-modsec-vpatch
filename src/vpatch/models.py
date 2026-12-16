@@ -148,7 +148,7 @@ class RuleMode(str, Enum):
 class VirtualPatchRule(BaseModel):
     """Regla ModSecurity generada para un hallazgo normalizado."""
 
-    rule_id: int = Field(ge=900000, le=909999)
+    rule_id: int = Field(ge=10000, le=19999)
     finding_id: str = Field(min_length=1)
     cwe_id: str
     method: str

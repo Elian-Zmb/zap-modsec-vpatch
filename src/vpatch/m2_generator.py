@@ -13,8 +13,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, TemplateNotFo
 
 from .models import NormalizedFinding, RuleMode, VirtualPatchRule
 
-RULE_ID_MIN = 900000
-RULE_ID_MAX = 909999
+RULE_ID_MIN = 10000
+RULE_ID_MAX = 19999
 RULE_ID_SPAN = RULE_ID_MAX - RULE_ID_MIN + 1
 
 DEFAULT_TEMPLATES_DIR = Path(__file__).resolve().parents[2] / "templates"
@@ -31,7 +31,7 @@ ACTION_BY_MODE: dict[RuleMode, str] = {
 
 
 def compute_rule_id(finding_id: str) -> int:
-    """Calcula un rule_id determinista en [900000, 909999]."""
+    """Calcula un rule_id determinista en [10000, 19999]."""
 
     try:
         value = int(finding_id, 16)
@@ -177,10 +177,15 @@ def generate_rules(
     return rules
 
 
-def render_rules_file(rules: list[VirtualPatchRule]) -> str:
-    """Genera el contenido completo de un archivo .conf reproducible."""
+def render_rules_text(entries: list[tuple[int, str]]) -> str:
+    """Genera el archivo .conf a partir de pares ``(rule_id, secrule_text)``.
 
-    ordered = sorted(rules, key=lambda rule: rule.rule_id)
+    Permite reconstruir reglas persistidas (por ejemplo, parches heredados con
+    un ``rule_id`` de un rango anterior) sin volver a validarlas como si fueran
+    reglas recién generadas.
+    """
+
+    ordered = sorted(entries, key=lambda item: item[0])
     header = (
         "# =============================================================================\n"
         "# Reglas virtuales generadas por zap-modsec-vpatch (M2)\n"
@@ -193,8 +198,18 @@ def render_rules_file(rules: list[VirtualPatchRule]) -> str:
     if not ordered:
         return header + "\n"
 
-    body = "\n\n".join(rule.secrule_text.strip() for rule in ordered)
+    body = "\n\n".join(
+        secrule_text.strip() for _, secrule_text in ordered
+    )
     return header + "\n\n" + body + "\n"
+
+
+def render_rules_file(rules: list[VirtualPatchRule]) -> str:
+    """Genera el contenido completo de un archivo .conf reproducible."""
+
+    return render_rules_text(
+        [(rule.rule_id, rule.secrule_text) for rule in rules]
+    )
 
 
 __all__ = [
@@ -202,4 +217,5 @@ __all__ = [
     "generate_rule",
     "generate_rules",
     "render_rules_file",
+    "render_rules_text",
 ]

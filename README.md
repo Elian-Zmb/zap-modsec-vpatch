@@ -15,7 +15,7 @@ OWASP CRS no se modifica: las reglas propias conviven con él.
 > | CWE | Vulnerabilidad | Plantilla |
 > | --- | --- | --- |
 > | `CWE-89` | SQL Injection | `templates/cwe_89_sqli.conf.j2` |
-> | `CWE-79` | Cross-Site Scripting (reflejado) | `templates/cwe_79_xss.conf.j2` |
+> | `CWE-79` | Cross-Site Scripting (reflejado y almacenado) | `templates/cwe_79_xss.conf.j2` |
 >
 > Cualquier otro CWE se filtra durante la ingesta.
 >
@@ -91,7 +91,7 @@ La simulación usa **tres piezas** que deben estar en redes alcanzables entre s�
 | Módulo | Archivo | Qué hace |
 | --- | --- | --- |
 | **M1** Ingesta y confirmación | `src/vpatch/m1_ingest.py` | Parsea reportes ZAP JSON/XML, filtra `CWE-89`/`CWE-79`, consolida por método, ruta, parámetro y CWE, calcula un `finding_id` determinista y, opcionalmente, reproduce cada hallazgo contra DVWA **sin pasar por el WAF**. |
-| **M2** Generador | `src/vpatch/m2_generator.py` | Renderiza las plantillas Jinja2 y calcula un `rule_id` determinista dentro de `900000–909999`. Ancla la regla con `REQUEST_FILENAME @streq <ruta>` y un `chain` sobre `ARGS:<param>`, aplicando transformaciones como `t:urlDecodeUni`, `t:htmlEntityDecode`, `t:jsDecode`, `t:cssDecode` y `t:lowercase`. |
+| **M2** Generador | `src/vpatch/m2_generator.py` | Renderiza las plantillas Jinja2 y calcula un `rule_id` determinista dentro de `10000–19999`. Ancla la regla con `REQUEST_FILENAME @streq <ruta>` y un `chain` sobre `ARGS:<param>`, aplicando transformaciones como `t:urlDecodeUni`, `t:htmlEntityDecode`, `t:jsDecode`, `t:cssDecode` y `t:lowercase`. |
 | **M3** Validador | `src/vpatch/m3_validator.py` | Carga las reglas en modo **detección** (`pass,log,auditlog`), envía tráfico benigno del dataset y sondas de ataque, y lee el audit log JSON. Aprueba solo si la regla se disparó y no hubo falsos positivos. Siempre restaura el archivo de reglas previo. |
 | **M4** Activador | `src/vpatch/m4_activator.py` | Activa únicamente reglas aprobadas en modo **bloqueo** (`deny,status:403,log,auditlog`). Verifica que al menos una sonda reciba `403` y que ninguna petición benigna sea bloqueada. Si algo falla, hace *rollback* del archivo y marca el parche como `reverted`. |
 | **M5** Reportero | `src/vpatch/m5_reporter.py` | Persiste el estado en JSON con escritura atómica, versiona los parches, genera el reporte de estado y registra el retiro. |
@@ -162,16 +162,16 @@ python3 -m venv .venv
 Resultado esperado de la suite (estado actual del repositorio):
 
 ```text
-collected 46 items
+collected 53 items
 
-tests/test_m1_ingest.py ....                                             [  8%]
+tests/test_m1_ingest.py ......                                           [ 11%]
 tests/test_m2_generator.py ........                                      [ 26%]
-tests/test_m3_validator.py ..........                                    [ 47%]
-tests/test_m4_m5.py ........                                             [ 65%]
-tests/test_phase5.py ..............                                      [ 95%]
+tests/test_m3_validator.py ...........                                   [ 47%]
+tests/test_m4_m5.py ..........                                           [ 66%]
+tests/test_phase5.py ................                                    [ 96%]
 tests/test_smoke.py ..                                                   [100%]
 
-======================== 46 passed, 2 warnings in 0.75s ========================
+======================== 53 passed, 2 warnings in 0.92s ========================
 ```
 
 Los 2 warnings son deprecaciones internas de FastAPI/Starlette sobre `httpx` y
@@ -284,11 +284,17 @@ zap-modsec-vpatch/
 | `data/state/` | `patch_state.json` con el ciclo de vida de cada parche. Se ignora en Git. |
 | `tests/fixtures/` | Reportes ZAP mínimos para las pruebas de parsing. |
 
+Los hallazgos `POST` sobre `/dvwa/vulnerabilities/xss_s/` (XSS almacenado) están
+soportados: al construir las sondas de M1/M3/M4 el motor completa los campos
+fijos del formulario (`txtName`, `mtxMessage` y `btnSign=Sign Guestbook`) y el
+dataset benigno aporta los `cases` POST para comprobar que no hay falsos
+positivos.
+
 ### 3.1 Determinismo de IDs
 
 ```text
 finding_id = primeros 12 hex de SHA-256("MÉTODO|ruta|parámetro|cwe")
-rule_id    = 900000 + (int(finding_id, 16) mod 10000)   → rango 900000–909999
+rule_id    = 10000 + (int(finding_id, 16) mod 10000)    → rango 10000–19999
 ```
 
 La misma entrada produce siempre la misma regla. Si dos `finding_id` calculan el
@@ -354,8 +360,8 @@ El repositorio incluye ese resultado. Sus dos hallazgos son:
 
 | Reporte | `finding_id` | CWE | Método y ruta | Parámetro | `rule_id` |
 | --- | --- | --- | --- | --- | --- |
-| `simulacion_01.json` | `347d29833b68` | 89 | `GET /dvwa/vulnerabilities/sqli/` | `id` | **902632** |
-| `simulacion_01.json` | `aa74edfbbe3a` | 79 | `GET /dvwa/vulnerabilities/xss_r/` | `name` | **906682** |
+| `simulacion_01.json` | `347d29833b68` | 89 | `GET /dvwa/vulnerabilities/sqli/` | `id` | **12632** |
+| `simulacion_01.json` | `aa74edfbbe3a` | 79 | `GET /dvwa/vulnerabilities/xss_r/` | `name` | **16682** |
 
 > También se aceptan reportes XML. El motor detecta el formato por el contenido,
 > no solo por la extensión.
@@ -387,7 +393,7 @@ La UI usa estos endpoints:
 | `GET` | `/api/status` | Reporte de estado (M5) |
 | `GET` | `/api/reports` | Lista de reportes `.json`/`.xml` disponibles |
 | `POST` | `/api/apply` | Campos `report_file` (subida) o `report_name` (existente) y `confirm` (`true`/`false`) |
-| `POST` | `/api/retire/{finding_id}` | Retira un parche y devuelve el registro actualizado |
+| `POST` | `/api/retire/{finding_id}` | Retira un parche y devuelve el registro actualizado (`200`); `404` si no existe, `422` ante error de validación y `500` si falla la aplicación de reglas |
 
 #### Opción B — CLI
 
@@ -418,9 +424,9 @@ Reglas generadas (detección): 2
 Validación M3: aprobadas=2 rechazadas=0
 Parches M4: activos=2 rechazados=0 revertidos=0
 Estado M5: total=2 active=2 rejected=0 reverted=0 retired=0
-  - 902632 347d29833b68 active v1 GET /dvwa/vulnerabilities/sqli/ param=id
+  - 12632 347d29833b68 active v1 GET /dvwa/vulnerabilities/sqli/ param=id
     Activada y verificada: al menos una sonda de ataque fue bloqueada con HTTP 403 y 5 peticiones benignas sin bloqueo.
-  - 906682 aa74edfbbe3a active v1 GET /dvwa/vulnerabilities/xss_r/ param=name
+  - 16682 aa74edfbbe3a active v1 GET /dvwa/vulnerabilities/xss_r/ param=name
     Activada y verificada: al menos una sonda de ataque fue bloqueada con HTTP 403 y 4 peticiones benignas sin bloqueo.
 Estado persistido: data/state/patch_state.json
 ```
@@ -434,10 +440,10 @@ parche que no estaba activo se reactiva.
 Tras la activación, `/etc/nginx/modsec/vpatch_rules.conf` contiene:
 
 ```apache
-SecRule REQUEST_FILENAME "@streq /dvwa/vulnerabilities/sqli/" "id:902632,phase:2,deny,status:403,log,auditlog,t:none,msg:'VPATCH CWE-89 SQLi en /dvwa/vulnerabilities/sqli/ (id)',tag:'vpatch',tag:'CWE-89',ver:'vpatch/1',chain"
+SecRule REQUEST_FILENAME "@streq /dvwa/vulnerabilities/sqli/" "id:12632,phase:2,deny,status:403,log,auditlog,t:none,msg:'VPATCH CWE-89 SQLi en /dvwa/vulnerabilities/sqli/ (id)',tag:'vpatch',tag:'CWE-89',ver:'vpatch/1',chain"
 SecRule ARGS:id "@detectSQLi" "t:none,t:urlDecodeUni,t:htmlEntityDecode,t:lowercase"
 
-SecRule REQUEST_FILENAME "@streq /dvwa/vulnerabilities/xss_r/" "id:906682,phase:2,deny,status:403,log,auditlog,t:none,msg:'VPATCH CWE-79 XSS en /dvwa/vulnerabilities/xss_r/ (name)',tag:'vpatch',tag:'CWE-79',ver:'vpatch/1',chain"
+SecRule REQUEST_FILENAME "@streq /dvwa/vulnerabilities/xss_r/" "id:16682,phase:2,deny,status:403,log,auditlog,t:none,msg:'VPATCH CWE-79 XSS en /dvwa/vulnerabilities/xss_r/ (name)',tag:'vpatch',tag:'CWE-79',ver:'vpatch/1',chain"
 SecRule ARGS:name "@detectXSS" "t:none,t:urlDecodeUni,t:htmlEntityDecode,t:jsDecode,t:cssDecode,t:lowercase"
 ```
 
@@ -493,10 +499,10 @@ de DVWA.
 #### 3.3 Comprobación del audit log
 
 ```bash
-grep -o '"ruleId":"90[0-9]*"' /var/log/nginx/modsec_audit.log | sort | uniq -c
+grep -o '"ruleId":"1[0-9][0-9][0-9][0-9]"' /var/log/nginx/modsec_audit.log | sort | uniq -c
 ```
 
-Deben aparecer, entre otros, los IDs `902632` y `906682`. El formato del audit
+Deben aparecer, entre otros, los IDs `12632` y `16682`. El formato del audit
 log es JSON por línea y el motor extrae `transaction.messages[].details.ruleId`.
 
 #### 3.4 Reescaneo en una sesión limpia de ZAP
@@ -545,7 +551,7 @@ verificar:
 
 ```bash
 .venv/bin/vpatch status --state data/state/patch_state.json
-grep -c 'id:902632' /etc/nginx/modsec/vpatch_rules.conf   # debe ser 0
+grep -c 'id:12632' /etc/nginx/modsec/vpatch_rules.conf   # debe ser 0
 ```
 
 Estados posibles de un parche:
@@ -566,16 +572,16 @@ cd /home/lian/projects/zap-modsec-vpatch
 .venv/bin/pytest -v
 ```
 
-Estado actual: **46 pruebas, todas en verde** (menos de 1 s en este equipo). No
-requieren Nginx real ni DVWA: usan mocks y `fastapi.testclient.TestClient`.
+Estado actual: **53 pruebas, todas en verde** (0.9 s aproximados). No requieren
+Nginx real ni DVWA: usan mocks y `fastapi.testclient.TestClient`.
 
 | Archivo | Pruebas | Cobertura |
 | --- | --- | --- |
-| `tests/test_m1_ingest.py` | 4 | Parsing JSON/XML, consolidación, detección de formato por contenido y confirmación SQLi/XSS/descartados. |
+| `tests/test_m1_ingest.py` | 6 | Parsing JSON/XML, consolidación, detección de formato por contenido, confirmación SQLi/XSS/descartados y formulario POST de `xss_s`. |
 | `tests/test_m2_generator.py` | 8 | Determinismo byte a byte, anclaje a ruta/parámetro, operadores y transformaciones, modos detección/bloqueo, rango y colisiones de ID, escape de comillas. |
-| `tests/test_m3_validator.py` | 10 | Lectura del audit log por offset, aprobación/rechazo, reintentos de lectura, modo detección forzado y restauración de reglas ante fallos. |
-| `tests/test_m4_m5.py` | 8 | Activación, rollback por ataque no bloqueado o benigno bloqueado, rechazo sin activación, retiro, versionado, reporte de estado y escritura atómica. |
-| `tests/test_phase5.py` | 14 | Sondas canónicas, login DVWA (fallo y cookies `security` duplicadas), pipeline M1→M5 completo con mocks, UI y los cuatro endpoints FastAPI. |
+| `tests/test_m3_validator.py` | 11 | Lectura del audit log por offset, aprobación/rechazo, reintentos de lectura, modo detección forzado, restauración de reglas ante fallos y sonda POST de `xss_s`. |
+| `tests/test_m4_m5.py` | 10 | Activación, rollback por ataque no bloqueado o benigno bloqueado, rechazo sin activación, retiro, retiro de registros heredados con IDs fuera de rango, versionado, reporte de estado, escritura atómica y activación POST de `xss_s`. |
+| `tests/test_phase5.py` | 16 | Sondas canónicas, login DVWA (fallo y cookies `security` duplicadas), pipeline M1→M5 completo con mocks, UI y endpoints FastAPI, incluyendo los códigos `404`, `422` y `500` de `/api/retire`. |
 | `tests/test_smoke.py` | 2 | Versión del paquete y todos los módulos importables. |
 
 Las pruebas del pipeline simulan M1–M4; la suite **no modifica** el WAF, ni el

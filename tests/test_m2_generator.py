@@ -104,18 +104,18 @@ def test_detection_and_blocking_modes_differ_exactly() -> None:
 def test_rule_ids_are_bounded_and_match_computation() -> None:
     for finding in (SQLI, XSS):
         rule = m2.generate_rule(finding)
-        assert 900000 <= rule.rule_id <= 909999
+        assert 10000 <= rule.rule_id <= 19999
         assert rule.rule_id == m2.compute_rule_id(finding.finding_id)
         assert rule.version == 1
         assert "ver:'vpatch/1'" in rule.secrule_text
 
 
 def test_generate_rules_resolves_rule_id_collisions(monkeypatch) -> None:
-    monkeypatch.setattr(m2, "compute_rule_id", lambda finding_id: 900123)
+    monkeypatch.setattr(m2, "compute_rule_id", lambda finding_id: 10123)
 
     rules = m2.generate_rules([SQLI, XSS])
 
-    assert sorted(rule.rule_id for rule in rules) == [900123, 900124]
+    assert sorted(rule.rule_id for rule in rules) == [10123, 10124]
     assert len({rule.rule_id for rule in rules}) == 2
 
 

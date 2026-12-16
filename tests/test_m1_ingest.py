@@ -224,3 +224,86 @@ def test_confirm_findings_xss_sqli_and_discarded(monkeypatch) -> None:
         call[2]["data"].get("Submit") == "Submit"  # type: ignore[union-attr]
         for call in sqli_posts
     )
+
+
+def test_build_post_data_includes_xss_s_form_fields() -> None:
+    message = _make_finding(
+        "post",
+        "/dvwa/vulnerabilities/xss_s/",
+        "mtxMessage",
+        "<script>alert(1)</script>",
+        "79",
+    )
+    data = m1.build_post_data(message, "<script>alert(1)</script>")
+
+    assert data["mtxMessage"] == "<script>alert(1)</script>"
+    assert data["txtName"] == "Juan"
+    assert data["btnSign"] == "Sign Guestbook"
+
+    name = _make_finding(
+        "post",
+        "/dvwa/vulnerabilities/xss_s/",
+        "txtName",
+        "<script>alert(2)</script>",
+        "79",
+    )
+    name_data = m1.build_post_data(name, "<script>alert(2)</script>")
+
+    assert name_data["txtName"] == "<script>alert(2)</script>"
+    assert name_data["mtxMessage"] == "Hola a todos"
+    assert name_data["btnSign"] == "Sign Guestbook"
+
+    sqli = _make_finding(
+        "post",
+        "/dvwa/vulnerabilities/sqli/",
+        "id",
+        "' OR 1=1--",
+        "89",
+    )
+    assert m1.build_post_data(sqli, "' OR 1=1--") == {
+        "id": "' OR 1=1--",
+        "Submit": "Submit",
+    }
+
+
+def test_confirm_findings_stored_xss_post(monkeypatch) -> None:
+    payload = "<script>alert(1)</script>"
+
+    def responder(method: str, url: str, kwargs: dict[str, object]) -> _FakeResponse:
+        if url.endswith("/dvwa/login.php"):
+            return _FakeResponse("<html>login ok</html>")
+        if "xss_s" in url:
+            data = kwargs.get("data") or {}
+            if (  # type: ignore[union-attr]
+                data.get("btnSign") == "Sign Guestbook"  # type: ignore[union-attr]
+                and data.get("txtName")  # type: ignore[union-attr]
+                and data.get("mtxMessage")  # type: ignore[union-attr]
+            ):
+                return _FakeResponse(
+                    f"<html><body>{data['mtxMessage']}</body></html>"  # type: ignore[index]
+                )
+            return _FakeResponse("<html><body>sin guestbook</body></html>")
+        return _FakeResponse("<html><body>ok</body></html>")
+
+    fake = _FakeSession(responder)
+    monkeypatch.setattr("vpatch.m1_ingest.requests.Session", lambda: fake)
+
+    stored = _make_finding(
+        "post",
+        "/dvwa/vulnerabilities/xss_s/",
+        "mtxMessage",
+        payload,
+        "79",
+    )
+    confirmed, discarded = m1.confirm_findings(
+        [stored],
+        target_base_url="http://192.168.56.103",
+    )
+
+    assert len(confirmed) == 1
+    assert discarded == []
+    assert confirmed[0].confirmed is True
+    xss_posts = [
+        call for call in fake.calls if call[0] == "POST" and "xss_s" in call[1]
+    ]
+    assert xss_posts[0][2]["data"]["btnSign"] == "Sign Guestbook"  # type: ignore[index]

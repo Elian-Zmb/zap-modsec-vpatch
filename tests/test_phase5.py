@@ -22,6 +22,7 @@ from vpatch.models import (
     RuleMode,
     ValidationResult,
     ValidationStatus,
+    VirtualPatchRule,
     VulnType,
 )
 
@@ -562,7 +563,7 @@ def test_post_api_retire_returns_updated_record(
     client: TestClient, monkeypatch
 ) -> None:
     retired = PatchRecord(
-        rule_id=902632,
+        rule_id=12632,
         finding_id=SQLI.finding_id,
         cwe_id="89",
         method="GET",
@@ -593,10 +594,47 @@ def test_post_api_retire_missing_returns_404(
     client: TestClient, monkeypatch
 ) -> None:
     def fake_retire(finding_id, state_path):
-        raise ValueError("No existe un parche registrado")
+        raise m4.PatchNotFoundError("No existe un parche registrado")
 
     monkeypatch.setattr(trigger_api, "retire_patch", fake_retire)
 
     response = client.post("/api/retire/does-not-exist")
 
     assert response.status_code == 404
+
+
+def test_post_api_retire_validation_error_returns_422(
+    client: TestClient, monkeypatch
+) -> None:
+    def fake_retire(finding_id, state_path):
+        VirtualPatchRule(
+            rule_id=906682,
+            finding_id=SQLI.finding_id,
+            cwe_id="89",
+            method="GET",
+            path=SQLI.path,
+            param="id",
+            mode=RuleMode.BLOCKING,
+            secrule_text="SecRule ...",
+        )
+
+    monkeypatch.setattr(trigger_api, "retire_patch", fake_retire)
+
+    response = client.post(f"/api/retire/{SQLI.finding_id}")
+
+    assert response.status_code == 422
+    assert "19999" in response.json()["detail"]
+
+
+def test_post_api_retire_state_error_returns_500(
+    client: TestClient, monkeypatch
+) -> None:
+    def fake_retire(finding_id, state_path):
+        raise m4.PatchStateError("No se pudo aplicar la regla")
+
+    monkeypatch.setattr(trigger_api, "retire_patch", fake_retire)
+
+    response = client.post(f"/api/retire/{SQLI.finding_id}")
+
+    assert response.status_code == 500
+    assert "No se pudo aplicar la regla" in response.json()["detail"]

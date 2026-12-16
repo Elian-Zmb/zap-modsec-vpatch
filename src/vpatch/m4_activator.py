@@ -20,8 +20,8 @@ from .config import (
     PROXY_BASE_URL,
     VPATCH_RULES_PATH,
 )
-from .m1_ingest import _login_dvwa
-from .m2_generator import compute_rule_id, generate_rule, render_rules_file
+from .m1_ingest import _login_dvwa, build_post_data
+from .m2_generator import compute_rule_id, generate_rule, render_rules_text
 from .m3_validator import (
     _absolute_url,
     _build_benign_specs,
@@ -49,18 +49,31 @@ from .waf_adapter import apply_rules_safely, reload_nginx
 REQUEST_TIMEOUT = 15
 
 
-def _rule_from_record(record: PatchRecord) -> VirtualPatchRule:
-    return VirtualPatchRule(
-        rule_id=record.rule_id,
-        finding_id=record.finding_id,
-        cwe_id=record.cwe_id,
-        method=record.method,
-        path=record.path,
-        param=record.param,
-        mode=RuleMode.BLOCKING,
-        version=record.version,
-        secrule_text=record.secrule_text,
-    )
+class PatchNotFoundError(ValueError):
+    """No existe un parche registrado con el ``finding_id`` solicitado."""
+
+
+class PatchStateError(ValueError):
+    """Fallo al aplicar o persistir el estado de un parche."""
+
+
+def _rules_text_from_records(
+    records: list[PatchRecord],
+    candidate: VirtualPatchRule | None = None,
+) -> str:
+    """Reconstruye el archivo usando el ``secrule_text`` ya persistido.
+
+    Los registros heredados pueden tener un ``rule_id`` de un rango anterior;
+    no se revalidan como reglas nuevas para no bloquear su activación/retiro.
+    """
+
+    entries = [
+        (record.rule_id, record.secrule_text)
+        for record in records
+    ]
+    if candidate is not None:
+        entries.append((candidate.rule_id, candidate.secrule_text))
+    return render_rules_text(entries)
 
 
 def _active_rules_text(
@@ -68,15 +81,13 @@ def _active_rules_text(
     exclude_finding_id: str,
     candidate: VirtualPatchRule | None = None,
 ) -> str:
-    rules: list[VirtualPatchRule] = [
-        _rule_from_record(record)
+    active_records = [
+        record
         for record in store.patches.values()
         if record.status is PatchStatus.ACTIVE
         and record.finding_id != exclude_finding_id
     ]
-    if candidate is not None:
-        rules.append(candidate)
-    return render_rules_file(rules)
+    return _rules_text_from_records(active_records, candidate)
 
 
 def _restore_rules_file(
@@ -99,11 +110,9 @@ def _send_attack(
     payload = finding.attack if value is None else value
     url = _absolute_url(proxy_base_url, finding.path)
     if finding.method == "POST":
-        data = {finding.param: payload}
-        data.setdefault("Submit", "Submit")
         return session.post(
             url,
-            data=data,
+            data=build_post_data(finding, payload),
             timeout=REQUEST_TIMEOUT,
             allow_redirects=True,
         )
@@ -414,21 +423,21 @@ def retire_patch(
     store = load_state(state_path)
     existing = store.patches.get(finding_id)
     if existing is None:
-        raise ValueError(
+        raise PatchNotFoundError(
             f"No existe un parche registrado para finding_id={finding_id!r}"
         )
 
     remaining = [
-        _rule_from_record(record)
+        record
         for record in store.patches.values()
         if record.status is PatchStatus.ACTIVE
         and record.finding_id != finding_id
     ]
-    rules_text = render_rules_file(remaining)
+    rules_text = _rules_text_from_records(remaining)
 
     applied, apply_detail = apply_rules_safely(rules_text, rules_path)
     if not applied:
-        raise ValueError(
+        raise PatchStateError(
             "No se pudo retirar el parche: "
             f"fallo al aplicar las reglas ({apply_detail})"
         )
@@ -445,4 +454,9 @@ def retire_patch(
     return retired
 
 
-__all__ = ["activate_and_verify", "retire_patch"]
+__all__ = [
+    "activate_and_verify",
+    "retire_patch",
+    "PatchNotFoundError",
+    "PatchStateError",
+]

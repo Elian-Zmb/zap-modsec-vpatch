@@ -10,8 +10,9 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse
+from pydantic import ValidationError
 
-from .m4_activator import retire_patch
+from .m4_activator import PatchNotFoundError, PatchStateError, retire_patch
 from .m5_reporter import generate_status_report, load_state
 from .pipeline import run_patch_pipeline
 
@@ -124,8 +125,14 @@ async def api_apply(
 def api_retire(finding_id: str) -> dict:
     try:
         record = retire_patch(finding_id, DEFAULT_STATE)
-    except ValueError as exc:
+    except PatchNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except PatchStateError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return record.model_dump(mode="json")
 
 

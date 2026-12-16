@@ -10,6 +10,7 @@ import vpatch.m5_reporter as m5
 from vpatch.m2_generator import generate_rule, generate_rules
 from vpatch.models import (
     NormalizedFinding,
+    PatchRecord,
     PatchStateStore,
     PatchStatus,
     RuleMode,
@@ -396,3 +397,136 @@ def test_load_save_state_roundtrip_is_atomic_and_preserves_records(
     # No deben quedar archivos temporales tras la escritura atómica.
     leftovers = list(tmp_path.glob("*.tmp"))
     assert leftovers == []
+
+
+def test_activation_xss_s_post_sends_full_form_data(
+    monkeypatch, tmp_path: Path
+) -> None:
+    stored = NormalizedFinding(
+        cwe_id="79",
+        vuln_type=VulnType.XSS,
+        method="POST",
+        path="/dvwa/vulnerabilities/xss_s/",
+        param="mtxMessage",
+        attack="<script>alert(1)</script>",
+        zap_alert_name="test alert",
+        zap_alert_refs=["101"],
+        sample_uri="http://192.168.56.103/dvwa/vulnerabilities/xss_s/",
+    )
+    session = _FakeSession(attack=stored.attack, attack_status=403)
+    rules_path, state_path = _patch_waf(monkeypatch, tmp_path, session)
+    dataset = _write_dataset(tmp_path)
+
+    records = m4.activate_and_verify(
+        [stored],
+        [_approved(stored)],
+        dataset,
+        state_path,
+        rules_path=rules_path,
+    )
+
+    assert records[0].status is PatchStatus.ACTIVE
+    attack_call = next(
+        call
+        for call in session.calls
+        if call[0] == "POST"
+        and call[1]["data"].get("mtxMessage") == stored.attack
+    )
+    data = attack_call[1]["data"]
+    assert data["btnSign"] == "Sign Guestbook"
+    assert data["txtName"] == "Juan"
+
+
+def test_retire_patch_with_legacy_rule_ids_uses_persisted_secrule_text(
+    monkeypatch, tmp_path: Path
+) -> None:
+    rules_path = tmp_path / "vpatch_rules.conf"
+    state_path = tmp_path / "patch_state.json"
+
+    legacy_sqli = PatchRecord(
+        rule_id=902632,
+        finding_id=SQLI.finding_id,
+        cwe_id="89",
+        method="GET",
+        path=SQLI.path,
+        param=SQLI.param,
+        zap_alert_refs=["101", "202"],
+        version=1,
+        status=PatchStatus.ACTIVE,
+        secrule_text=(
+            'SecRule REQUEST_FILENAME "@streq /dvwa/vulnerabilities/sqli/" '
+            '"id:902632,phase:2,deny,status:403,log,auditlog,chain"\n'
+            'SecRule ARGS:id "@detectSQLi" "t:none,t:lowercase"'
+        ),
+        updated_at="2026-12-08T00:00:00+00:00",
+        detail="legacy",
+    )
+    legacy_xss = PatchRecord(
+        rule_id=906682,
+        finding_id=XSS.finding_id,
+        cwe_id="79",
+        method="GET",
+        path=XSS.path,
+        param=XSS.param,
+        zap_alert_refs=["101", "202"],
+        version=1,
+        status=PatchStatus.ACTIVE,
+        secrule_text=(
+            'SecRule REQUEST_FILENAME "@streq /dvwa/vulnerabilities/xss_r/" '
+            '"id:906682,phase:2,deny,status:403,log,auditlog,chain"\n'
+            'SecRule ARGS:name "@detectXSS" "t:none,t:lowercase"'
+        ),
+        updated_at="2026-12-08T00:00:00+00:00",
+        detail="legacy",
+    )
+    store = PatchStateStore(
+        patches={
+            legacy_sqli.finding_id: legacy_sqli,
+            legacy_xss.finding_id: legacy_xss,
+        }
+    )
+    m5.save_state(store, state_path)
+    rules_path.write_text(
+        legacy_sqli.secrule_text + "\n\n" + legacy_xss.secrule_text + "\n",
+        encoding="utf-8",
+    )
+
+    applied_texts: list[str] = []
+
+    def fake_apply(text: str, path: Path = rules_path) -> tuple[bool, str]:
+        applied_texts.append(text)
+        Path(path).write_text(text, encoding="utf-8")
+        return True, "OK"
+
+    monkeypatch.setattr(m4, "apply_rules_safely", fake_apply)
+
+    retired = m4.retire_patch(
+        SQLI.finding_id,
+        state_path,
+        rules_path=rules_path,
+        reason="Limpieza de parche heredado",
+    )
+
+    assert retired.status is PatchStatus.RETIRED
+    content = rules_path.read_text(encoding="utf-8")
+    assert "Total de reglas: 1" in content
+    assert "id:902632" not in content
+    assert "id:906682" in content
+    assert "SecRule ARGS:name" in content
+    assert applied_texts and "Total de reglas: 1" in applied_texts[0]
+
+    loaded = m5.load_state(state_path)
+    assert loaded.patches[SQLI.finding_id].status is PatchStatus.RETIRED
+    assert loaded.patches[XSS.finding_id].status is PatchStatus.ACTIVE
+
+    retired_xss = m4.retire_patch(
+        XSS.finding_id,
+        state_path,
+        rules_path=rules_path,
+        reason="Limpieza de parche heredado",
+    )
+
+    assert retired_xss.status is PatchStatus.RETIRED
+    content = rules_path.read_text(encoding="utf-8")
+    assert "Total de reglas: 0" in content
+    assert "id:906682" not in content

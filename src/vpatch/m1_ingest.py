@@ -38,6 +38,14 @@ VALUE_ATTR_RE = re.compile(
 
 REQUEST_TIMEOUT = 15
 
+# DVWA xss_s solo procesa el POST si llegan los tres campos del formulario.
+DVWA_XSS_S_PATH = "/dvwa/vulnerabilities/xss_s"
+DVWA_XSS_S_DEFAULT_FIELDS: dict[str, str] = {
+    "txtName": "Juan",
+    "mtxMessage": "Hola a todos",
+    "btnSign": "Sign Guestbook",
+}
+
 
 class DVWALoginError(requests.RequestException):
     """Error explícito de autenticación contra DVWA."""
@@ -363,6 +371,17 @@ def _absolute_url(target_base_url: str, path: str) -> str:
     return target_base_url.rstrip("/") + normalized_path
 
 
+def build_post_data(finding: NormalizedFinding, value: str) -> dict[str, str]:
+    """Construye el formulario POST; completa los campos fijos de DVWA xss_s."""
+
+    data: dict[str, str] = {}
+    if finding.path.rstrip("/") == DVWA_XSS_S_PATH:
+        data.update(DVWA_XSS_S_DEFAULT_FIELDS)
+    data[finding.param] = value
+    data.setdefault("Submit", "Submit")
+    return data
+
+
 def _send_payload(
     session: requests.Session,
     target_base_url: str,
@@ -371,11 +390,9 @@ def _send_payload(
 ) -> requests.Response:
     url = _absolute_url(target_base_url, finding.path)
     if finding.method == "POST":
-        data = {finding.param: value}
-        data.setdefault("Submit", "Submit")
         return session.post(
             url,
-            data=data,
+            data=build_post_data(finding, value),
             timeout=REQUEST_TIMEOUT,
             allow_redirects=True,
         )
@@ -523,4 +540,4 @@ def confirm_findings(
     return confirmed, discarded
 
 
-__all__ = ["parse_zap_report", "confirm_findings"]
+__all__ = ["parse_zap_report", "confirm_findings", "build_post_data"]

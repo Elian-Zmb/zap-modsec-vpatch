@@ -20,7 +20,7 @@ from .config import (
     PROXY_BASE_URL,
     VPATCH_RULES_PATH,
 )
-from .m1_ingest import _login_dvwa
+from .m1_ingest import _login_dvwa, build_post_data
 from .m2_generator import generate_rule, generate_rules, render_rules_file
 from .models import (
     NormalizedFinding,
@@ -90,9 +90,12 @@ def _default_benign_specs(finding: NormalizedFinding) -> list[dict[str, Any]]:
     specs: list[dict[str, Any]] = []
     for value in DEFAULT_BENIGN_VALUES:
         if finding.method == "POST":
-            data = {finding.param: value}
-            data.setdefault("Submit", "Submit")
-            specs.append({"method": "POST", "data": data})
+            specs.append(
+                {
+                    "method": "POST",
+                    "data": build_post_data(finding, value),
+                }
+            )
         else:
             specs.append(
                 {"method": "GET", "params": {finding.param: value}}
@@ -176,11 +179,9 @@ def _send_attack(
     payload = finding.attack if value is None else value
     url = _absolute_url(proxy_base_url, finding.path)
     if finding.method == "POST":
-        data = {finding.param: payload}
-        data.setdefault("Submit", "Submit")
         session.post(
             url,
-            data=data,
+            data=build_post_data(finding, payload),
             timeout=REQUEST_TIMEOUT,
             allow_redirects=True,
         )

@@ -126,8 +126,8 @@ def _queue_reads(monkeypatch, responses):
 
 def test_read_audit_log_since_parses_json_and_skips_malformed(tmp_path: Path) -> None:
     log = tmp_path / "audit.log"
-    first = json.dumps(_transaction([900001]))
-    second = json.dumps(_transaction([900002, 900003]))
+    first = json.dumps(_transaction([10001]))
+    second = json.dumps(_transaction([10002, 10003]))
     log.write_text(
         first + "\n"
         "\n"
@@ -141,22 +141,22 @@ def test_read_audit_log_since_parses_json_and_skips_malformed(tmp_path: Path) ->
     assert len(transactions) == 2
     assert new_offset == log.stat().st_size
     assert waf_adapter.extract_triggered_rule_ids(transactions) == {
-        900001,
-        900002,
-        900003,
+        10001,
+        10002,
+        10003,
     }
 
 
 def test_read_audit_log_since_respects_offset(tmp_path: Path) -> None:
     log = tmp_path / "audit.log"
-    first = json.dumps(_transaction([900001]))
-    second = json.dumps(_transaction([900002]))
+    first = json.dumps(_transaction([10001]))
+    second = json.dumps(_transaction([10002]))
     log.write_text(first + "\n" + second + "\n", encoding="utf-8")
 
     offset = len(first.encode("utf-8")) + 1
     transactions, new_offset = waf_adapter.read_audit_log_since(offset, log)
 
-    assert waf_adapter.extract_triggered_rule_ids(transactions) == {900002}
+    assert waf_adapter.extract_triggered_rule_ids(transactions) == {10002}
     assert new_offset == log.stat().st_size
 
 
@@ -389,3 +389,33 @@ def test_apply_rules_safely_restores_when_reload_fails(
     assert ok is False
     assert "reload refused" in detail
     assert rules_path.read_text(encoding="utf-8") == "# ORIGINAL\n"
+
+
+def test_send_attack_xss_s_post_includes_required_form_fields() -> None:
+    stored = NormalizedFinding(
+        cwe_id="79",
+        vuln_type=VulnType.XSS,
+        method="POST",
+        path="/dvwa/vulnerabilities/xss_s/",
+        param="txtName",
+        attack="<script>alert(1)</script>",
+        zap_alert_name="test alert",
+        zap_alert_refs=["1"],
+        sample_uri="http://192.168.56.103/dvwa/vulnerabilities/xss_s/",
+    )
+    session = _FakeSession()
+
+    m3._send_attack(
+        session,
+        "http://127.0.0.1:8080",
+        stored,
+        value="<img src=x onerror=alert(1)>",
+    )
+
+    assert len(session.post_calls) == 1
+    url, kwargs = session.post_calls[0]
+    assert url == "http://127.0.0.1:8080/dvwa/vulnerabilities/xss_s/"
+    data = kwargs["data"]
+    assert data["txtName"] == "<img src=x onerror=alert(1)>"
+    assert data["mtxMessage"] == "Hola a todos"
+    assert data["btnSign"] == "Sign Guestbook"
