@@ -151,6 +151,17 @@ if [[ ! -f "${CRS_DIR}/crs-setup.conf" ]]; then
     cp "${CRS_DIR}/crs-setup.conf.example" "${CRS_DIR}/crs-setup.conf"
 fi
 
+# libmodsecurity3 3.0.6 (Ubuntu 22.04) es incompatible con esta regla de CRS.
+# Se deshabilita de forma idempotente cambiando la extensión para que el
+# Include *.conf de main.conf no la cargue.
+MULTIPART_RULE="${CRS_DIR}/rules/REQUEST-922-MULTIPART-ATTACK.conf"
+if [[ -f "${MULTIPART_RULE}" ]]; then
+    mv -f "${MULTIPART_RULE}" "${MULTIPART_RULE}.disabled"
+    echo "    Regla incompatible deshabilitada: REQUEST-922-MULTIPART-ATTACK.conf -> .disabled"
+else
+    echo "    Regla REQUEST-922-MULTIPART-ATTACK ya deshabilitada o ausente."
+fi
+
 # ---------------------------------------------------------------------------
 # 6. Reglas virtuales del motor + main.conf
 # ---------------------------------------------------------------------------
